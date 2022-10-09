@@ -1,0 +1,16 @@
+var db = 'telemetry'
+var rp = 'autogen'
+var measurement_out = 'gen_features'
+
+var initData = stream
+    |from()
+        .database(db)
+        .retentionPolicy(rp)
+        .measurement('PCDU')
+    |changeDetect('TMN205')
+    |eval(lambda: 1)
+        .as('TMN205C')
+    |influxDBOut()
+        .database(db)
+        .retentionPolicy(rp)
+        .measurement(measurement_out)

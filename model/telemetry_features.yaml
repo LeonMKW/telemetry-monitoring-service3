@@ -1,0 +1,1714 @@
+---
+satelliteCode:
+  - GS-1a
+rule_version: GSv1
+spacecraft:
+  tm_all:
+    apid-0x0030:
+      - TMC002
+      - TMC007
+      - TMC011
+      - TMC019
+      - TMC021
+      - TMC025
+      - TMC027
+      - TMC029
+      - TMC037
+    apid-0x0040:
+      - TMC052
+      - TMC057
+      - TMC061
+      - TMC069
+      - TMC071
+      - TMC075
+      - TMC079
+      - TMC087
+    apid-0x0054:
+      - TMC122
+      - TMC123
+      - TMC124
+    apid-0x0060:
+      - TMN201
+      - TMN202
+      - TMN205
+      - TMN001
+      - TMN002
+      - TMN003
+      - TMN004
+      - TMN005
+      - TMN006
+      - TMN007
+      - TMN008
+      - TMN013
+      - TMN014
+      - TMN015
+      - TMN016
+      - TMN017
+      - TMN018
+      - TMN021
+      - TMN022
+      - TMN023
+      - TMN024
+      - TMN025
+      - TMN026
+      - TMN027
+      - TMN028
+      - TMN029
+      - TMN030
+      - TMN031
+      - TMN032
+      - TMN033
+      - TMN034
+      - TMN035
+      - TMN036
+    apid-0x0064:
+      - TMN009
+      - TMN010
+      - TMN011
+      - TMN012
+      - TMN019
+      - TMN040
+      - TMN041
+      - TMN047
+      - TMN048
+      - TMN057
+      - TMN058
+      - TMN059
+    apid-0x0144:
+      - TMP202
+      - TMP209
+      - TMP216
+      - TMP223
+      - TMP247
+      - TMP260
+      - TMP261
+      - TMP262
+      - TMP263
+      - TMP264
+      - TMP265
+      - TMP266
+      - TMP268
+      - TMP279
+      - TMP284
+      - TMS626
+      - TMS630
+    apid-0x0640:
+      - TMH212
+      - TMH213
+      - TMH216
+      - TMH217
+    apid-0x0644:
+      - TMH702
+      - TMH708
+      - TMH714
+      - TMH716
+      - TMH738
+      - TMH742
+      - TMH743
+      - TMH747
+    apid-0x0660:
+      - TMH502
+      - TMH506
+      - TMH509
+      - TMH510
+      - TMH511
+      - TMH513
+    apid-0x0664:
+      - TMH602
+      - TMH606
+      - TMH610
+      - TMH612
+      - TMH621
+      - TMH626
+      - TMH627
+      - TMH638
+      - TMH640
+      - TMH641
+      - TMH642
+      - TMH643
+      - TMH644
+      - TMH645
+      - TMH647
+    apid-0x0674:
+      - TMK5435_0674_wheel_a_error_flag
+      - TMK5436_0674_wheel_b_error_flag
+      - TMK5437_0674_wheel_c_error_flag
+      - TMK5438_0674_wheel_d_error_flag
+    apid-0x0680:
+      - TMK1049_gps84_state
+      - TMK1039_control_mode
+      - TMK1040_control_level
+      - TMK1008_orbit_forecast_seconds
+      - TMK1152_p_sada_state
+      - TMK1153_n_sada_state
+      - TMK1154_sada_p_hol_1_state
+      - TMK1156_sada_p_hol_2_state
+      - TMK1158_sada_n_hol_1_state
+      - TMK1160_sada_n_hol_2_state
+      - TMK1026_star_A_state
+      - TMK1027_star_B_state
+      - TMK1028_flywheel_A_state
+      - TMK1029_flywheel_B_state
+      - TMK1030_flywheel_C_state
+      - TMK1031_flywheel_D_state
+      - TMK1002_attitude_control_ange_x
+      - TMK1003_attitude_control_ange_y
+      - TMK1004_attitude_control_ange_z
+      - TMK1005_attitude_control_rate_x
+      - TMK1006_attitude_control_rate_y
+      - TMK1007_attitude_control_rate_z
+    apid-0x0684:
+      - TMK1332_flywheel_speed_a
+      - TMK1333_flywheel_speed_b
+      - TMK1334_flywheel_speed_c
+      - TMK1335_flywheel_speed_d
+    apid-0x068E:
+      - TMK1458_qv_reimbursed_time
+      - TMK1460_qv1x_xb_error
+      - TMK1461_qv1y_xb_error
+      - TMK1462_qv2x_xb_error
+      - TMK1463_qv2y_xb_error
+    apid-0x0675:
+      - TMK5852_0675_gyro_a_reboot_cnt
+      - TMK5853_0675_gyro_b_reboot_cnt
+      - TMK5854_0675_gyro_c_reboot_cnt
+      - TMK5855_0675_mag_meter_a_reboot_cnt
+      - TMK5856_0675_mag_meter_b_reboot_cnt
+      - TMK5857_0675_wheel_a_reboot_cnt
+      - TMK5858_0675_wheel_b_reboot_cnt
+      - TMK5859_0675_wheel_c_reboot_cnt
+      - TMK5860_0675_wheel_d_reboot_cnt
+      - TMK5861_0675_star_sensor_a_reboot_cnt
+      - TMK5862_0675_star_sensor_b_reboot_cnt
+      - TMK5863_0675_gnss_reboot_req_cnt
+    apid-0x067E:
+      - TMK6211_067E_sun_a_sensor_err_cnt
+      - TMK6258_067E_sun_b_sensor_err_cnt
+      - TMK6259_067E_sun_c_sensor_err_cnt
+      - TMK6314_067E_ant1_force_mal
+      - TMK6322_067E_ant2_force_mal
+      - TMK6302_067E_qv_2_rslvr_x_angrate
+      - TMK6303_067E_qv_2_rslvr_x_pos
+      - TMK6304_067E_qv_2_rslvr_y_angrate
+      - TMK6305_067E_qv_2_rslvr_y_pos
+      - TMK6263_067E_qv_1_rslvr_x_angrate
+      - TMK6264_067E_qv_1_rslvr_x_pos
+      - TMK6265_067E_qv_1_rslvr_y_angrate
+      - TMK6266_067E_qv_1_rslvr_y_pos
+      - TMK6242_067E_sada_pos_hall_a_freeze
+      - TMK6243_067E_sada_pos_hall_a_etc
+      - TMK6244_067E_sada_pos_hall_a_out
+      - TMK6245_067E_sada_pos_hall_b_freeze
+      - TMK6246_067E_sada_pos_hall_b_etc
+      - TMK6247_067E_sada_pos_hall_b_out
+      - TMK6281_067E_sada_neg_hall_a_freeze
+      - TMK6282_067E_sada_neg_hall_a_etc
+      - TMK6283_067E_sada_neg_hall_a_out
+      - TMK6284_067E_sada_neg_hall_b_freeze
+      - TMK6285_067E_sada_neg_hall_b_etc
+      - TMK6286_067E_sada_neg_hall_b_out
+    apid-0x0114:
+      - TMR001
+      - TMR002
+      - TMR003
+      - TMR004
+      - TMR005
+      - TMR006
+      - TMR007
+      - TMR008
+      - TMR009
+      - TMR010
+      - TMR011
+      - TMR012
+      - TMR013
+      - TMR014
+      - TMR015
+      - TMR016
+      - TMR017
+      - TMR018
+      - TMR019
+      - TMR020
+      - TMR021
+      - TMR022
+      - TMR023
+      - TMR024
+      - TMR025
+      - TMR026
+      - TMR077
+      - TMR078
+      - TMR079
+      - TMR080
+      - TMR029
+      - TMR030
+      - TMR031
+      - TMR032
+      - TMR037
+      - TMR038
+      - TMR045
+      - TMR046
+      - TMR047
+      - TMR048
+      - TMR049
+      - TMR053
+      - TMR054
+      - TMR055
+      - TMR056
+      - TMR057
+      - TMR061
+      - TMR062
+      - TMR063
+      - TMR064
+      - TMR069
+      - TMR070
+      - TMR071
+      - TMR072
+      - TMS605
+      - TMS618
+      - TMN101
+      - TMN102
+      - TMN103
+    apid-0x06A4:
+      - TMH902
+      - TMH903
+      - TMH905
+    apid-0x0620:
+      - TMH002
+      - TMH122
+      - TMH123
+      - TMH024
+      - TMH025
+      - TMH029
+      - TMH031
+      - TMH032
+      - TMH036
+      - TMH038
+      - TMH039
+      - TMH041
+      - TMH043
+      - TMH044
+      - TMH045
+      - TMH047
+      - TMH049
+      - TMH050
+      - TMH051
+      - TMH053
+      - TMH055
+      - TMH056
+      - TMH057
+      - TMH059
+      - TMH061
+      - TMH062
+      - TMH063
+      - TMH065
+      - TMH067
+      - TMH068
+      - TMH069
+      - TMH071
+      - TMH073
+      - TMH074
+      - TMH075
+      - TMH079
+      - TMH080
+      - TMH081
+      - TMH085
+      - TMH086
+      - TMH087
+      - TMH091
+      - TMH092
+      - TMH093
+      - TMH097
+      - TMH098
+      - TMH099
+      - TMH101
+      - TMH103
+      - TMH107
+      - TMH113
+      - TMH119
+      - TMH138
+      - TMH139
+      - TMH143
+      - TMH145
+      - TMH146
+      - TMH150
+    apid-0x0630:
+      - TMH303
+      - TMH306
+    apid-0x0634:
+      - TMH311
+      - TMH312
+      - TMH315
+      - TMH317
+    apid-0x0694:
+      - TMH802
+      - TMH811
+      - TMH812
+      - TMH813
+      - TMH817
+      - TMH818
+    apid-0x00F4:
+      - TMS505
+      - TMS512
+      - TMC038
+      - TMK507
+      - TMK508
+      - TMK509
+      - TMK510
+      - TMS513
+    apid-0x0104:
+      - TMS530
+      - TMC088
+      - TMS537
+      - TMS538
+      - TMK531
+      - TMK532
+      - TMK533
+      - TMK534
+    apid-0x00A4:
+      - TMS555
+    apid-0x0124:
+      - TMS680
+    apid-0x0134:
+      - TMS655
+    apid-0x00D4:
+      - TMS702_b7
+      - TMS705
+      - TMK566
+      - TMP321
+      - TMP322
+    apid-0x0014:
+      - TMS725
+      - TMP301_1
+      - TMP321
+      - TMP322
+    apid-0x00E4:
+      - TMS755
+      - TMK583
+      - TMP343
+      - TMP344
+    apid-0x0084:
+      - TMS775
+      - TMK583
+      - TMP343
+      - TMP344
+    apid-0x0094:
+      - TMS580
+    apid-0x00C0:
+      - TMT005
+      - TMT047_b11_b09
+      - TMT047_b15_b12
+    apid-0x0073:
+      - TMS242
+  gen_features:
+    apid-None:
+      - TMN201C
+      - TMN202C
+      - TMN205C
+      - TMC007C
+      - TMC057C
+      - TMH905C
+      - TMH002C
+      - TMH122C
+      - TMH123C
+      - TMH303C
+      - TMH306C
+      - TMH311C
+      - TMH312C
+      - TMH315C
+      - TMH317C
+      - TMH702C
+      - TMH708C
+      - TMH714C
+      - TMH716C
+      - TMH747C
+      - TMH509I
+      - TMH511I
+      - TMH509C
+      - TMH510C
+      - TMH511C
+      - TMH602C
+      - TMH606C
+      - TMH612C
+      - TMH802C
+      - TMH811C
+      - TMH812C
+      - TMH813C
+      - TMH817C
+      - TMH902C
+      - TMH903C
+      - TMS505C
+      - TMS530C
+      - TMS555C
+      - TMS680C
+      - TMS626C
+      - TMS630C
+      - TMS655C
+      - TMK566C
+      - TMP321C
+      - TMP322C
+      - TMS725C
+      - TMP301_1C
+      - TMK583C
+      - TMP343C
+      - TMP344C
+      - TMS775C
+      - TMT005C
+      - TMT047_b11_b09C
+      - TMH210C
+      - TMH211C
+      - TMH210Cp30s
+      - TMH211Cp30s
+      - TMS508C
+      - TMS605C
+      - TMH610C
+      - TMH626C
+      - TMH627C
+      - TMH041C
+      - TMH047C
+      - TMH053C
+      - TMH059C
+      - TMH065C
+      - TMH071C
+      - TMH101C
+      - TMH107C
+      - TMH113C
+      - TMH119C
+      - TMS242C
+      - TMP260D
+      - TMP262D
+...
+
+---
+satelliteCode:
+  - GS-2AP01
+  - GS-2AP02
+  - GS-2AP03
+rule_version: GS2ABP
+spacecraft:
+  tm_all_GS2ABP:
+    apid-0x00A4:
+      - TMR101
+      - TMR102
+      - TMR103
+      - TMR104
+      - TMR105
+      - TMR106
+      - TMR107
+      - TMR108
+      - TMR121
+      - TMR122
+      - TMR123
+      - TMR124
+      - TMR131
+      - TMR132
+      - TMR133
+      - TMR134
+      - TMR135
+      - TMR136
+      - TMR137
+      - TMR138
+      - TMR139
+      - TMR140
+      - TMR141
+      - TMR142
+      - TMR143
+      - TMR144
+      - TMR145
+      - TMR146
+      - TMR149
+      - TMR150
+      - TMR151
+      - TMR152
+      - TMR153
+      - TMR154
+      - TMR159
+      - TMR160
+      - TMR161
+      - TMR162
+      - TMR163
+      - TMR164
+      - TMS515
+      - TMS516
+      - TMS517
+      - TMS518
+      - TMS519
+      - TMS520
+    apid-0x0060:
+      - TMN004_1
+      - TMN005_1
+      - TMN006
+      - TMN007
+      - TMN008
+      - TMN010
+    apid-0x0064:
+      - TMN001_1
+      - TMN003_1
+      - TMN048
+      - TMN049
+      - TMN050
+      - TMN051
+      - TMN052
+      - TMN016
+    apid-0x0680:
+      - TMK042
+      - TMK060
+      - TMK045
+      - TMK046
+      - TMK058
+      - TMK017
+      - TMK021
+      - TMK022
+      - TMK023
+      - TMK024
+      - TMK025
+      - TMK026
+      - TMK027
+      - TMK028
+      - TMK029
+      - TMK030
+      - TMK031
+      - TMK032
+      - TMK033
+      - TMK044
+      - TMK049
+      - TMK050
+      - TMK051
+      - TMK047
+      - TMK063
+      - TMK065
+      - TMK067
+      - TMK068
+    apid-0x0684:
+      - TMK102
+      - TMK100
+      - TMK103
+      - TMK098
+      - TMK083
+      - TMK088
+      - TMK092
+      - TMK104
+      - TMK112
+    apid-0x068E:
+      - TMK214
+      - TMK215
+      - TMK216
+      - TMK217
+      - TMK218
+      - TMK223
+      - TMK224
+      - TMK225
+      - TMK226
+    apid-0x0694:
+      - TMH917
+    apid-0x06D0:
+      - TMH864
+    apid-0x0600:
+      - TMH011
+    apid-0x06A4:
+      - TMR605
+    apid-0x0504:
+      - TMK188
+      - TMK189
+      - TMK190
+      - TMK191
+    apid-0x0505:
+      - TMK266
+      - TMK268
+    apid-0x0508:
+      - TMK335
+      - TMK336
+      - TMK337
+      - TMK338
+      - TMK339
+      - TMK340
+      - TMK341
+    apid-0x0509:
+      - TMK355
+      - TMK356
+      - TMK357
+      - TMK358
+      - TMK359
+      - TMK360
+      - TMK361
+    apid-0x050D:
+      - TMK432
+      - TMK433
+      - TMK434
+      - TMK435
+    apid-0x0530:
+      - TMZ003
+      - TMZ007
+      - TMZ008
+      - TMZ015
+      - TMZ016
+    apid-0x0531:
+      - TMZ032
+      - TMZ034
+      - TMZ035
+      - TMZ041
+      - TMZ043
+      - TMZ036
+      - TMZ039
+      - TMZ046
+    apid-0x0532:
+      - TMZ062
+      - TMZ064
+      - TMZ065
+      - TMZ073
+      - TMZ075
+      - TMZ066
+      - TMZ069
+      - TMZ078
+    apid-0x0533:
+      - TMZ092
+      - TMZ094
+      - TMZ095
+      - TMZ101
+      - TMZ103
+      - TMZ096
+      - TMZ099
+      - TMZ106
+    apid-0x0534:
+      - TMZ122
+      - TMZ124
+      - TMZ125
+      - TMZ131
+      - TMZ133
+      - TMZ126
+      - TMZ129
+      - TMZ136
+    apid-0x0535:
+      - TMZ152
+      - TMZ154
+      - TMZ155
+      - TMZ159
+      - TMZ163
+      - TMZ165
+      - TMZ156
+      - TMZ168
+    apid-0x053A:
+      - TMV004_053A_package_sada_mot_en
+      - TMV017_053A_package_sadaA_hall1_vaild
+      - TMV018_053A_package_sadaA_hall2_vaild
+      - TMV030_053A_package_hall1_active_toolong_error
+      - TMV031_053A_package_hall1_active_tooshort_error
+      - TMV032_053A_package_hall1_500degree_error
+      - TMV033_053A_package_hall2_active_toolong_error
+      - TMV034_053A_package_hall2_active_tooshort_error
+      - TMV035_053A_package_hall2_500degree_error
+      - TMV038_053A_package_comm_tc_cnt_error
+      - TMV039_053A_package_hall_fail_flag
+      - TMV041_053A_package_error_deal_flag
+    apid-0x053B:
+      - TMV104_053B_package_sada_mot_en
+      - TMV117_053B_package_sadaA_hall1_vaild
+      - TMV118_053B_package_sadaA_hall2_vaild
+      - TMV130_053B_package_hall1_active_toolong_error
+      - TMV131_053B_package_hall1_active_tooshort_error
+      - TMV132_053B_package_hall1_500degree_error
+      - TMV133_053B_package_hall2_active_toolong_error
+      - TMV134_053B_package_hall2_active_tooshort_error
+      - TMV135_053B_package_hall2_500degree_error
+      - TMV138_053B_package_comm_tc_cnt_error
+      - TMV139_053B_package_hall_fail_flag
+      - TMV141_053B_package_error_deal_flag
+    apid-0x0550:
+      - TMV209_0550_axis_x_ang_err
+      - TMV210_0550_axis_x_pos_err
+      - TMV220_0550_axis_y_ang_err
+      - TMV221_0550_axis_y_pos_err
+      - TMV227_0550_mdm_comm_err
+    apid-0x0551:
+      - TMV309_0551_axis_x_ang_err
+      - TMV310_0551_axis_x_pos_err
+      - TMV320_0551_axis_y_ang_err
+      - TMV321_0551_axis_y_pos_err
+      - TMV327_0551_mdm_comm_err
+    apid-0x0670:
+      - TMZ322
+      - TMZ323
+      - TMZ324
+      - TMZ325
+      - TMZ326
+      - TMZ327
+      - TMZ328
+      - TMZ329
+      - TMZ330
+      - TMZ331
+      - TMZ332
+      - TMZ333
+      - TMZ334
+      - TMZ335
+      - TMZ336
+      - TMZ337
+      - TMZ338
+      - TMZ339
+      - TMZ340
+      - TMZ879
+    apid-0x0674:
+      - TMZ206
+      - TMZ207
+      - TMZ208
+      - TMZ212
+      - TMZ216
+      - TMZ217
+      - TMZ218
+      - TMZ219
+      - TMZ220
+      - TMZ221
+      - TMZ224
+      - TMZ225
+      - TMZ226
+      - TMZ227
+      - TMZ234
+    apid-vcdu_head:
+      - TMS001
+      - TMS002
+    apid-powermeasctrl:
+      - fBatteryVolt
+  gen_features:
+    apid-None:
+      - TMS001C
+      - TMZ039C
+      - TMZ046C
+      - TMZ069C
+      - TMZ078C
+      - TMZ099C
+      - TMZ106C
+      - TMZ129C
+      - TMZ136C
+      - TMZ159C
+      - TMZ168C
+      - TMZ034C
+...
+
+---
+satelliteCode:
+  - GS-2BP01
+rule_version: GS2ABP
+spacecraft:
+  tm_all_GS2ABP:
+    apid-0x00A4:
+      - TMR101
+      - TMR102
+      - TMR103
+      - TMR104
+      - TMR105
+      - TMR106
+      - TMR107
+      - TMR108
+      - TMR121
+      - TMR122
+      - TMR123
+      - TMR124
+      - TMR131
+      - TMR132
+      - TMR133
+      - TMR134
+      - TMR135
+      - TMR136
+      - TMR137
+      - TMR138
+      - TMR139
+      - TMR140
+      - TMR141
+      - TMR142
+      - TMR143
+      - TMR144
+      - TMR145
+      - TMR146
+      - TMR149
+      - TMR150
+      - TMR151
+      - TMR152
+      - TMR153
+      - TMR154
+      - TMR159
+      - TMR160
+      - TMR161
+      - TMR162
+      - TMR163
+      - TMR164
+      - TMS515
+      - TMS516
+      - TMS517
+      - TMS518
+      - TMS519
+      - TMS520
+      - TMS521
+      - TMS522
+      - TMS523
+      - TMS524
+    apid-0x0060:
+      - TMN004_1
+      - TMN005_1
+      - TMN006
+      - TMN007
+      - TMN008
+      - TMN010
+    apid-0x0064:
+      - TMN001_1
+      - TMN003_1
+      - TMN048
+      - TMN049
+      - TMN050
+      - TMN051
+      - TMN052
+      - TMN016
+    apid-0x0680:
+      - TMK042
+      - TMK060
+      - TMK045
+      - TMK046
+      - TMK058
+      - TMK017
+      - TMK021
+      - TMK022
+      - TMK023
+      - TMK024
+      - TMK025
+      - TMK026
+      - TMK027
+      - TMK028
+      - TMK029
+      - TMK030
+      - TMK031
+      - TMK032
+      - TMK033
+      - TMK044
+      - TMK049
+      - TMK050
+      - TMK051
+      - TMK047
+      - TMK063
+      - TMK065
+      - TMK067
+      - TMK068
+    apid-0x0684:
+      - TMK102
+      - TMK100
+      - TMK103
+      - TMK098
+      - TMK083
+      - TMK088
+      - TMK092
+      - TMK104
+      - TMK112
+    apid-0x068E:
+      - TMK214
+      - TMK215
+      - TMK216
+      - TMK217
+      - TMK218
+      - TMK223
+      - TMK224
+      - TMK225
+      - TMK226
+    apid-0x0694:
+      - TMH917
+    apid-0x06D0:
+      - TMH864
+    apid-0x0600:
+      - TMH011
+    apid-0x06A4:
+      - TMR605
+    apid-0x0504:
+      - TMK188
+      - TMK189
+      - TMK190
+      - TMK191
+    apid-0x0505:
+      - TMK266
+      - TMK268
+    apid-0x0508:
+      - TMK335
+      - TMK336
+      - TMK337
+      - TMK338
+      - TMK339
+      - TMK340
+      - TMK341
+    apid-0x0509:
+      - TMK355
+      - TMK356
+      - TMK357
+      - TMK358
+      - TMK359
+      - TMK360
+      - TMK361
+    apid-0x050D:
+      - TMK432
+      - TMK433
+      - TMK434
+      - TMK435
+    apid-0x0530:
+      - TMZ003
+      - TMZ007
+      - TMZ008
+      - TMZ015
+      - TMZ016
+    apid-0x0531:
+      - TMZ032
+      - TMZ034
+      - TMZ035
+      - TMZ041
+      - TMZ043
+      - TMZ036
+      - TMZ039
+      - TMZ046
+    apid-0x0532:
+      - TMZ062
+      - TMZ064
+      - TMZ065
+      - TMZ073
+      - TMZ075
+      - TMZ066
+      - TMZ069
+      - TMZ078
+    apid-0x0533:
+      - TMZ092
+      - TMZ094
+      - TMZ095
+      - TMZ101
+      - TMZ103
+      - TMZ096
+      - TMZ099
+      - TMZ106
+    apid-0x0534:
+      - TMZ122
+      - TMZ124
+      - TMZ125
+      - TMZ131
+      - TMZ133
+      - TMZ126
+      - TMZ129
+      - TMZ136
+    apid-0x0535:
+      - TMZ152
+      - TMZ154
+      - TMZ155
+      - TMZ159
+      - TMZ163
+      - TMZ165
+      - TMZ156
+      - TMZ168
+    apid-0x053A:
+      - TMV004_053A_package_sada_mot_en
+      - TMV017_053A_package_sadaA_hall1_vaild
+      - TMV018_053A_package_sadaA_hall2_vaild
+      - TMV030_053A_package_hall1_active_toolong_error
+      - TMV031_053A_package_hall1_active_tooshort_error
+      - TMV032_053A_package_hall1_500degree_error
+      - TMV033_053A_package_hall2_active_toolong_error
+      - TMV034_053A_package_hall2_active_tooshort_error
+      - TMV035_053A_package_hall2_500degree_error
+      - TMV038_053A_package_comm_tc_cnt_error
+      - TMV039_053A_package_hall_fail_flag
+      - TMV041_053A_package_error_deal_flag
+    apid-0x053B:
+      - TMV104_053B_package_sada_mot_en
+      - TMV117_053B_package_sadaA_hall1_vaild
+      - TMV118_053B_package_sadaA_hall2_vaild
+      - TMV130_053B_package_hall1_active_toolong_error
+      - TMV131_053B_package_hall1_active_tooshort_error
+      - TMV132_053B_package_hall1_500degree_error
+      - TMV133_053B_package_hall2_active_toolong_error
+      - TMV134_053B_package_hall2_active_tooshort_error
+      - TMV135_053B_package_hall2_500degree_error
+      - TMV138_053B_package_comm_tc_cnt_error
+      - TMV139_053B_package_hall_fail_flag
+      - TMV141_053B_package_error_deal_flag
+    apid-0x0550:
+      - TMV209_0550_axis_x_ang_err
+      - TMV210_0550_axis_x_pos_err
+      - TMV220_0550_axis_y_ang_err
+      - TMV221_0550_axis_y_pos_err
+      - TMV227_0550_mdm_comm_err
+    apid-0x0551:
+      - TMV309_0551_axis_x_ang_err
+      - TMV310_0551_axis_x_pos_err
+      - TMV320_0551_axis_y_ang_err
+      - TMV321_0551_axis_y_pos_err
+      - TMV327_0551_mdm_comm_err
+    apid-0x0670:
+      - TMZ322
+      - TMZ323
+      - TMZ324
+      - TMZ325
+      - TMZ326
+      - TMZ327
+      - TMZ328
+      - TMZ329
+      - TMZ330
+      - TMZ331
+      - TMZ332
+      - TMZ333
+      - TMZ334
+      - TMZ335
+      - TMZ336
+      - TMZ337
+      - TMZ338
+      - TMZ339
+      - TMZ340
+      - TMZ879
+    apid-0x0674:
+      - TMZ206
+      - TMZ207
+      - TMZ208
+      - TMZ212
+      - TMZ216
+      - TMZ217
+      - TMZ218
+      - TMZ219
+      - TMZ220
+      - TMZ221
+      - TMZ224
+      - TMZ225
+      - TMZ226
+      - TMZ227
+      - TMZ234
+    apid-vcdu_head:
+      - TMS001
+      - TMS002
+    apid-powermeasctrl:
+      - fBatteryVolt
+  gen_features:
+    apid-None:
+      - TMS001C
+      - TMZ039C
+      - TMZ046C
+      - TMZ069C
+      - TMZ078C
+      - TMZ099C
+      - TMZ106C
+      - TMZ129C
+      - TMZ136C
+      - TMZ159C
+      - TMZ168C
+      - TMZ034C
+...
+
+---
+satelliteCode:
+  - GS-2BP02
+rule_version: GS2CP
+spacecraft:
+  tm_all_GS2CP:
+    apid-0x00A4:
+      - TMR101
+      - TMR102
+      - TMR103
+      - TMR104
+      - TMR105
+      - TMR106
+      - TMR107
+      - TMR108
+      - TMR109
+      - TMR110
+      - TMR111
+      - TMR112
+      - TMR113
+      - TMR114
+      - TMR115
+      - TMR116
+      - TMR117
+      - TMR118
+      - TMR119
+      - TMR120
+      - TMR121
+      - TMR122
+      - TMR127
+      - TMR128
+      - TMR129
+      - TMR130
+      - TMR131
+      - TMR132
+      - TMR133
+      - TMR134
+      - TMR135
+      - TMR136
+      - TMR145
+      - TMR146
+      - TMR147
+      - TMR148
+      - TMR149
+      - TMR153
+      - TMR154
+      - TMR155
+      - TMR156
+      - TMR157
+      - TMR158
+      - TMR159
+      - TMR160
+      - TMR164
+    apid-0x0060:
+      - TMN004_1
+      - TMN005_1
+      - TMN006
+      - TMN007
+      - TMN008
+      - TMN010
+    apid-0x0064:
+      - TMN001_1
+      - TMN003_1
+      - TMN048
+      - TMN049
+      - TMN050
+      - TMN051
+      - TMN052
+      - TMN016
+    apid-0x00F4:
+      - TMP1872
+      - TMP1873
+      - TMP1874
+      - TMP1875
+    apid-0x0680:
+      - TMK042
+      - TMK060
+      - TMK045
+      - TMK046
+      - TMK058
+      - TMK017
+      - TMK021
+      - TMK022
+      - TMK023
+      - TMK024
+      - TMK025
+      - TMK026
+      - TMK027
+      - TMK028
+      - TMK029
+      - TMK030
+      - TMK031
+      - TMK032
+      - TMK033
+      - TMK044
+      - TMK049
+      - TMK050
+      - TMK051
+      - TMK047
+      - TMK063
+      - TMK065
+      - TMK067
+      - TMK068
+    apid-0x0670:
+      - TMZ322
+      - TMZ323
+      - TMZ324
+      - TMZ325
+      - TMZ326
+      - TMZ327
+      - TMZ328
+      - TMZ329
+      - TMZ330
+      - TMZ331
+      - TMZ332
+      - TMZ333
+      - TMZ334
+      - TMZ335
+      - TMZ336
+      - TMZ337
+      - TMZ338
+      - TMZ339
+      - TMZ340
+      - TMZ879
+    apid-0x0674:
+      - TMZ206
+      - TMZ207
+      - TMZ208
+      - TMZ212
+      - TMZ216
+      - TMZ217
+      - TMZ218
+      - TMZ219
+      - TMZ220
+      - TMZ221
+      - TMZ224
+      - TMZ225
+      - TMZ226
+      - TMZ227
+      - TMZ234
+    apid-0x0684:
+      - TMK102
+      - TMK100
+      - TMK103
+      - TMK098
+      - TMK083
+      - TMK088
+      - TMK092
+      - TMK104
+      - TMK112
+    apid-0x068E:
+      - TMK214
+      - TMK215
+      - TMK216
+      - TMK217
+      - TMK218
+      - TMK223
+      - TMK224
+      - TMK225
+      - TMK226
+    apid-0x0694:
+      - TMH917
+    apid-0x06D0:
+      - TMH864
+    apid-0x0600:
+      - TMH011
+    apid-0x06A4:
+      - TMR605
+    apid-0x0504:
+      - TMK188
+      - TMK189
+      - TMK190
+      - TMK191
+    apid-0x0505:
+      - TMK266
+      - TMK267
+      - TMK268
+      - TMK269
+    apid-0x0508:
+      - TMK335
+      - TMK336
+      - TMK337
+      - TMK338
+      - TMK339
+      - TMK340
+      - TMK341
+    apid-0x0509:
+      - TMK355
+      - TMK356
+      - TMK357
+      - TMK358
+      - TMK359
+      - TMK360
+      - TMK361
+    apid-0x050D:
+      - TMK432
+      - TMK433
+      - TMK434
+      - TMK435
+    apid-0x0530:
+      - TMZ003
+      - TMZ007
+      - TMZ008
+      - TMZ015
+      - TMZ016
+    apid-0x06E0:
+      - TML697
+      - TML698
+      - TML702
+      - TML703
+      - TML704
+      - TML705
+      - TML706
+      - TML707
+      - TML700
+      - TML701
+    apid-0x0531:
+      - TMZ034
+      - TMZ035
+      - TMZ043
+      - TMZ036
+      - TMZ039
+      - TMZ046
+    apid-0x0532:
+      - TMZ064
+      - TMZ065
+      - TMZ075
+      - TMZ066
+      - TMZ069
+      - TMZ078
+    apid-0x0533:
+      - TMZ094
+      - TMZ095
+      - TMZ103
+      - TMZ096
+      - TMZ099
+      - TMZ106
+    apid-0x0534:
+      - TMZ124
+      - TMZ125
+      - TMZ133
+      - TMZ126
+      - TMZ129
+      - TMZ136
+    apid-0x0535:
+      - TMZ154
+      - TMZ155
+      - TMZ159
+      - TMZ165
+      - TMZ156
+      - TMZ168
+    apid-0x053A:
+      - TMV004_053A_package_sada_mot_en
+      - TMV017_053A_package_sadaA_hall1_vaild
+      - TMV018_053A_package_sadaA_hall2_vaild
+      - TMV030_053A_package_hall1_active_toolong_error
+      - TMV031_053A_package_hall1_active_tooshort_error
+      - TMV032_053A_package_hall1_500degree_error
+      - TMV033_053A_package_hall2_active_toolong_error
+      - TMV034_053A_package_hall2_active_tooshort_error
+      - TMV035_053A_package_hall2_500degree_error
+      - TMV038_053A_package_comm_tc_cnt_error
+      - TMV039_053A_package_hall_fail_flag
+      - TMV041_053A_package_error_deal_flag
+    apid-0x053B:
+      - TMV104_053B_package_sada_mot_en
+      - TMV117_053B_package_sadaA_hall1_vaild
+      - TMV118_053B_package_sadaA_hall2_vaild
+      - TMV130_053B_package_hall1_active_toolong_error
+      - TMV131_053B_package_hall1_active_tooshort_error
+      - TMV132_053B_package_hall1_500degree_error
+      - TMV133_053B_package_hall2_active_toolong_error
+      - TMV134_053B_package_hall2_active_tooshort_error
+      - TMV135_053B_package_hall2_500degree_error
+      - TMV138_053B_package_comm_tc_cnt_error
+      - TMV139_053B_package_hall_fail_flag
+      - TMV141_053B_package_error_deal_flag
+    apid-0x0550:
+      - TMV209_0550_axis_x_ang_err
+      - TMV210_0550_axis_x_pos_err
+      - TMV220_0550_axis_y_ang_err
+      - TMV221_0550_axis_y_pos_err
+      - TMV227_0550_mdm_comm_err
+    apid-0x0551:
+      - TMV309_0551_axis_x_ang_err
+      - TMV310_0551_axis_x_pos_err
+      - TMV320_0551_axis_y_ang_err
+      - TMV321_0551_axis_y_pos_err
+      - TMV327_0551_mdm_comm_err
+    apid-vcdu_head:
+      - TMS001
+      - TMS002
+    apid-powermeasctrl:
+      - fBatteryVolt
+  gen_features:
+    apid-None:
+      - TMS001C
+      - TMZ039C
+      - TMZ046C
+      - TMZ069C
+      - TMZ078C
+      - TMZ099C
+      - TMZ106C
+      - TMZ129C
+      - TMZ136C
+      - TMZ159C
+      - TMZ168C
+      - TMZ034C
+...
+
+---
+satelliteCode:
+  - GS-2
+rule_version: GS2
+spacecraft:
+  tm_all_v02:
+    apid-0x00A4:
+      - TMS501
+      - TMS502
+      - TMS503
+      - TMS504
+      - TMS505
+      - TMS506
+      - TMS507
+      - TMS508
+      - TMR161
+      - TMR162
+      - TMR163
+      - TMR164
+      - TMR108
+      - TMR109
+      - TMR110
+      - TMR111
+      - TMR112
+      - TMR113
+      - TMR122
+      - TMR123
+      - TMR124
+      - TMR125
+      - TMR126
+      - TMR130
+      - TMR130
+      - TMR131
+      - TMR132
+      - TMR133
+      - TMR134
+      - TMR104
+      - TMR105
+      - TMR106
+      - TMR107
+      - TMR101
+      - TMR102
+      - TMR141
+      - TMR145
+      - TMR114
+      - TMR115
+      - TMR127
+      - TMR128
+      - TMR135
+      - TMR136
+      - TMR116
+      - TMR117
+      - TMR118
+    apid-0x0060:
+      - TMN004_1
+      - TMN005_1
+      - TMN006
+      - TMN007
+      - TMN010
+    apid-0x0064:
+      - TMN001_1
+      - TMN003_1
+      - TMN048
+      - TMN049
+      - TMN050
+      - TMN051
+      - TMN016
+    apid-0x0700:
+      - TMC606
+    apid-0x0674:
+      - TMZ206
+      - TMZ207
+      - TMZ208
+      - TMZ212
+      - TMZ216
+      - TMZ217
+      - TMZ218
+      - TMZ219
+      - TMZ220
+      - TMZ221
+      - TMZ224
+      - TMZ225
+      - TMZ226
+      - TMZ227
+      - TMZ234
+    apid-0x0670:
+      - TMZ322
+      - TMZ323
+      - TMZ324
+      - TMZ325
+      - TMZ326
+      - TMZ327
+      - TMZ328
+      - TMZ329
+      - TMZ330
+      - TMZ331
+      - TMZ332
+      - TMZ333
+      - TMZ334
+      - TMZ335
+      - TMZ336
+      - TMZ337
+      - TMZ338
+      - TMZ339
+      - TMZ340
+      - TMZ879
+    apid-0x0680:
+      - TMK042
+      - TMK060
+      - TMK045
+      - TMK046
+      - TMK058
+      - TMK017
+      - TMK017
+      - TMK021
+      - TMK022
+      - TMK023
+      - TMK024
+      - TMK025
+      - TMK026
+      - TMK027
+      - TMK028
+      - TMK029
+      - TMK030
+      - TMK031
+      - TMK032
+      - TMK033
+      - TMK044
+      - TMK049
+      - TMK050
+      - TMK051
+      - TMK047
+      - TMK063
+      - TMK064
+      - TMK065
+      - TMK066
+      - TMK067
+      - TMK068
+      - TMK069
+      - TMK070
+    apid-0x0684:
+      - TMK083
+      - TMK088
+      - TMK092
+      - TMK098
+      - TMK100
+      - TMK102
+      - TMK103
+      - TMK104
+      - TMK112
+    apid-0x0505:
+      - TMK266
+      - TMK267
+      - TMK268
+      - TMK269
+    apid-0x068E:
+      - TMK214
+      - TMK215
+      - TMK216
+      - TMK217
+      - TMK218
+      - TMK223
+      - TMK224
+      - TMK225
+      - TMK226
+    apid-0x0694:
+      - TMH917
+    apid-0x0660:
+      - TMH659
+    apid-0x0600:
+      - TMH011
+    apid-0x06A4:
+      - TMR605
+    apid-0x0504:
+      - TMK188
+      - TMK189
+      - TMK190
+      - TMK191
+    apid-0x0508:
+      - TMK335
+      - TMK336
+      - TMK337
+      - TMK338
+      - TMK339
+      - TMK340
+      - TMK341
+    apid-0x0509:
+      - TMK355
+      - TMK356
+      - TMK357
+      - TMK358
+      - TMK359
+      - TMK360
+      - TMK361
+    apid-0x050D:
+      - TMK432
+      - TMK433
+      - TMK434
+      - TMK435
+    apid-0x0530:
+      - TMZ003
+      - TMZ007
+      - TMZ008
+      - TMZ015
+      - TMZ016
+    apid-0x0531:
+      - TMZ032
+      - TMZ034
+      - TMZ035
+      - TMZ041
+      - TMZ043
+      - TMZ036
+      - TMZ039
+      - TMZ046
+    apid-0x0532:
+      - TMZ062
+      - TMZ064
+      - TMZ065
+      - TMZ073
+      - TMZ075
+      - TMZ066
+      - TMZ069
+      - TMZ078
+    apid-0x0533:
+      - TMZ092
+      - TMZ094
+      - TMZ095
+      - TMZ101
+      - TMZ103
+      - TMZ096
+      - TMZ099
+      - TMZ106
+    apid-0x0534:
+      - TMZ122
+      - TMZ124
+      - TMZ125
+      - TMZ131
+      - TMZ133
+      - TMZ126
+      - TMZ129
+      - TMZ136
+    apid-0x0535:
+      - TMZ152
+      - TMZ154
+      - TMZ155
+      - TMZ159
+      - TMZ163
+      - TMZ165
+      - TMZ156
+      - TMZ168
+    apid-0x0550:
+      - TMV209_0550_axis_x_ang_err
+      - TMV210_0550_axis_x_pos_err
+      - TMV220_0550_axis_y_ang_err
+      - TMV221_0550_axis_y_pos_err
+      - TMV227_0550_mdm_comm_err
+    apid-0x0551:
+      - TMV309_0551_axis_x_ang_err
+      - TMV310_0551_axis_x_pos_err
+      - TMV320_0551_axis_y_ang_err
+      - TMV321_0551_axis_y_pos_err
+      - TMV327_0551_mdm_comm_err
+    apid-0x053A:
+      - TMV004_053A_package_sada_mot_en
+      - TMV017_053A_package_sadaA_hall1_vaild
+      - TMV018_053A_package_sadaA_hall2_vaild
+      - TMV030_053A_package_hall1_active_toolong_error
+      - TMV031_053A_package_hall1_active_tooshort_error
+      - TMV032_053A_package_hall1_500degree_error
+      - TMV033_053A_package_hall2_active_toolong_error
+      - TMV034_053A_package_hall2_active_tooshort_error
+      - TMV035_053A_package_hall2_500degree_error
+      - TMV036_053A_package_potm_stable_error
+      - TMV037_053A_package_potm_value_error
+      - TMV038_053A_package_comm_tc_cnt_error
+      - TMV039_053A_package_hall_fail_flag
+      - TMV040_053A_package_potm_fail_flag
+      - TMV041_053A_package_error_deal_flag
+    apid-0x053B:
+      - TMV104_053B_package_sada_mot_en
+      - TMV117_053B_package_sadaA_hall1_vaild
+      - TMV118_053B_package_sadaA_hall2_vaild
+      - TMV130_053B_package_hall1_active_toolong_error
+      - TMV131_053B_package_hall1_active_tooshort_error
+      - TMV132_053B_package_hall1_500degree_error
+      - TMV133_053B_package_hall2_active_toolong_error
+      - TMV134_053B_package_hall2_active_tooshort_error
+      - TMV135_053B_package_hall2_500degree_error
+      - TMV136_053B_package_potm_stable_error
+      - TMV137_053B_package_potm_value_error
+      - TMV138_053B_package_comm_tc_cnt_error
+      - TMV139_053B_package_hall_fail_flag
+      - TMV140_053B_package_potm_fail_flag
+      - TMV141_053B_package_error_deal_flag
+    apid-all_tm:
+      - TMS001
+      - TMS002
+    apid-powermeasctrl:
+      - fBatteryVolt
+  gen_features:
+    apid-None:
+      - TMS001C
+      - TMZ039C
+      - TMZ046C
+      - TMZ069C
+      - TMZ078C
+      - TMZ099C
+      - TMZ106C
+      - TMZ129C
+      - TMZ136C
+      - TMZ159C
+      - TMZ168C
+      - TMZ034C
+
+...
