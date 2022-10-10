@@ -135,6 +135,8 @@ def write_alerts_to_influxdb(_influxdb, _client, report_value, values):
 '''
 钉钉机器人数字签名计算
 '''
+
+
 def get_digest(dingtalk_secret):
     # 取毫秒级别时间戳，round(x, n) 取x小数点后n位的结果，默认取整
     timestamp = str(round(time() * 1000))
@@ -177,7 +179,8 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             "markdown": {
                 "title": field_keys['satelliteCode'] + report_value['measurement_name'] + "实时监测",
                 "text": "### 监测到事件: " + report_value['monitoring_id'] + "\n\n" + "分系统: " + report_value[
-                    'measurement_name'] + "  备注:" + report_value['message'] + "\n\n" + "遥测项: " + field_key + " 遥测值: " + str(
+                    'measurement_name'] + "  备注:" + report_value[
+                            'message'] + "\n\n" + "遥测项: " + field_key + " 遥测值: " + str(
                     values[field_key]) + "\n\n" + "\n\n" + "卫星代号: " +
                         field_keys['satelliteCode'] + "\n\n" + "事件发现时间: " + datetime.now().strftime(
                     "%Y-%m-%d %H:%M:%S") + "\n\n" + "请 @所有人 关注"
@@ -194,7 +197,8 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             "markdown": {
                 "title": field_keys['satelliteCode'] + report_value['measurement_name'] + "实时监测",
                 "text": "### 监测到事件: " + report_value['monitoring_id'] + "\n\n" + "分系统: " + report_value[
-                    'measurement_name'] + "  备注:" + report_value['message'] + "\n\n" + "遥测项: " + field_key + " 遥测值: " + str(
+                    'measurement_name'] + "  备注:" + report_value[
+                            'message'] + "\n\n" + "遥测项: " + field_key + " 遥测值: " + str(
                     values[field_key]) + "\n\n" + "\n\n" + "卫星代号: " +
                         field_keys['satelliteCode'] + "\n\n" + "事件发现时间: " + datetime.now().strftime(
                     "%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
@@ -206,7 +210,8 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             "markdown": {
                 "title": field_keys['satelliteCode'] + report_value['measurement_name'] + "实时监测",
                 "text": "### 监测到事件: " + report_value['monitoring_id'] + "\n\n" + "分系统: " + report_value[
-                    'measurement_name'] + "  备注:" + report_value['message'] + "\n\n" + "遥测项: " + field_key + " 遥测值: " + str(
+                    'measurement_name'] + "  备注:" + report_value[
+                            'message'] + "\n\n" + "遥测项: " + field_key + " 遥测值: " + str(
                     values[field_key]) + "\n\n" + "\n\n" + "卫星代号: " +
                         field_keys['satelliteCode'] + "\n\n" + "事件发现时间: " + datetime.now().strftime(
                     "%Y-%m-%d %H:%M:%S") + "\n\n" + "请 @" + str(phonelist) + " 关注"
