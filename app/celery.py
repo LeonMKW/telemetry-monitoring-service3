@@ -32,7 +32,7 @@ def diagnosis_task(data, root, values, report_values, _influxdb, _client, _redis
     eval_res = traversal(data[root], values)
     if eval_res is None or eval_res == 'None':
         return
-    logger.info("find fault: '{}'".format(eval_res))
+    logger.info("listened events: '{}'".format(eval_res))
 
     # 40s 内曾经有不同时间戳源数据的异常报警
     # if not check_alert_interval(eval_res, _redis, 40, timestamp):

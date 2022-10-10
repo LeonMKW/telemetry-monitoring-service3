@@ -68,15 +68,14 @@ def load_influxdb_features(_influxdb, client, docs):
 
 def load_report_data(_redis):
     """
-    alert_id:
+    monitoring_id:
     measurement:
     measurement_name:
     field:
     field_name:
-    level:
     message:
     """
-    report_data = _redis.hgetall("report_values")
+    report_data = _redis.hgetall("monitor_report_values")
     return report_data
 
 
@@ -95,34 +94,30 @@ def traversal(nodes, values):
 
 def write_alerts_to_influxdb(_influxdb, _client, report_value, values):
     """
-    tag: alertID (alert_id)
+    tag: monitoringID (monitoring_id)
     tag: fieldName (field)
     tag: subsystemTag (measurement_name)
-    tag: level (level)
     tag: orbitID
     tag: satelliteID
     field: value
-    field: levelField (level)
     field: subsystem (measurement_name)
     field: alertName (field)
     field: alertExpr (message)
     todo list - 增加多星判定
     """
     tag_keys = dict()
-    tag_keys['alertID'] = report_value['alert_id']
+    tag_keys['monitoringID'] = report_value['monitoring_id']
     tag_keys['fieldName'] = report_value['field']
     tag_keys['subsystemTag'] = report_value['measurement_name']
-    tag_keys['level'] = report_value['level']
     field_keys = dict()
-    field_keys['levelField'] = report_value['level']
     field_keys['subsystem'] = report_value['measurement_name']
-    field_keys['alertName'] = report_value['field']
-    field_keys['alertExpr'] = report_value['message']
+    field_keys['monitorName'] = report_value['field']
+    field_keys['note'] = report_value['message']
     field_keys['value'] = values[report_value['field']]
     field_keys['satelliteCode'] = values['satelliteCode']
     json_body = [
         {
-            "measurement": "alerts",
+            "measurement": "monitors",
             "time": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
             "tags": tag_keys,
             "fields": field_keys
@@ -130,9 +125,9 @@ def write_alerts_to_influxdb(_influxdb, _client, report_value, values):
     ]
     try:
         resp = _influxdb.write(_client, json_body)
-        logger.info("start writing alerts to influx: '{}'".format(report_value['alert_id']))
+        logger.info("start writing events to influx: '{}'".format(report_value['monitoring_id']))
     except BaseException as e:
-        logger.error("failed to write to influx: '{}', '{}'".format(report_value['alert_id'], e))
+        logger.error("failed to write to influx: '{}', '{}'".format(report_value['monitoring_id'], e))
         resp = e
     return resp
 
@@ -158,15 +153,6 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     field_keys = dict()
     field_keys['satelliteCode'] = values['satelliteCode']
     field_key = report_value['field']
-    level = []
-    if report_value['level'] == 'FATAL':
-        level = '**<font color=\"#FF0000\">FATAL</font>**'
-    if report_value['level'] == 'CRITICAL':
-        level = '**<font color=\"#FF9933\">CRITICAL</font>**'
-    if report_value['level'] == 'WARNING':
-        level = '**<font color=\"#FAD000\">WARNING</font>**'
-    if report_value['level'] == 'INFO':
-        level = '**<font color=\"#7ECC49\">INFO</font>**'
 
     phonelist = [0]
     if field_keys['satelliteCode'] == 'GS-1a':
@@ -189,11 +175,11 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
         data = {
             "msgtype": "markdown",
             "markdown": {
-                "title": field_keys['satelliteCode'] + report_value['measurement_name'] + "告警",
-                "text": "### 告警: " + report_value['alert_id'] + "\n\n" + "分系统: " + report_value[
-                    'measurement_name'] + "\n\n" + "报警项: " + field_key + " 报警值: " + str(
-                    values[field_key]) + "\n\n" + "级别: " + level + "\n\n" + "卫星代号: " +
-                        field_keys['satelliteCode'] + "\n\n" + "告警时间: " + datetime.now().strftime(
+                "title": field_keys['satelliteCode'] + report_value['measurement_name'] + "实时监测",
+                "text": "### 监测到事件: " + report_value['monitoring_id'] + "\n\n" + "分系统: " + report_value[
+                    'measurement_name'] + "  备注:" + report_value['message'] + "\n\n" + "遥测项: " + field_key + " 遥测值: " + str(
+                    values[field_key]) + "\n\n" + "\n\n" + "卫星代号: " +
+                        field_keys['satelliteCode'] + "\n\n" + "事件发现时间: " + datetime.now().strftime(
                     "%Y-%m-%d %H:%M:%S") + "\n\n" + "请 @所有人 关注"
 
             },
@@ -206,11 +192,11 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
         data = {
             "msgtype": "markdown",
             "markdown": {
-                "title": field_keys['satelliteCode'] + report_value['measurement_name'] + "告警",
-                "text": "### 告警: " + report_value['alert_id'] + "\n\n" + "分系统: " + report_value[
-                    'measurement_name'] + "\n\n" + "报警项: " + field_key + " 报警值: " + str(
-                    values[field_key]) + "\n\n" + "级别: " + level + "\n\n" + "卫星代号: " +
-                        field_keys['satelliteCode'] + "\n\n" + "告警时间: " + datetime.now().strftime(
+                "title": field_keys['satelliteCode'] + report_value['measurement_name'] + "实时监测",
+                "text": "### 监测到事件: " + report_value['monitoring_id'] + "\n\n" + "分系统: " + report_value[
+                    'measurement_name'] + "  备注:" + report_value['message'] + "\n\n" + "遥测项: " + field_key + " 遥测值: " + str(
+                    values[field_key]) + "\n\n" + "\n\n" + "卫星代号: " +
+                        field_keys['satelliteCode'] + "\n\n" + "事件发现时间: " + datetime.now().strftime(
                     "%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
             },
         }
@@ -218,11 +204,11 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
         data = {
             "msgtype": "markdown",
             "markdown": {
-                "title": field_keys['satelliteCode'] + report_value['measurement_name'] + "告警",
-                "text": "### 告警: " + report_value['alert_id'] + "\n\n" + "分系统: " + report_value[
-                    'measurement_name'] + "\n\n" + "报警项: " + field_key + " 报警值: " + str(
-                    values[field_key]) + "\n\n" + "级别: " + level + "\n\n" + "卫星代号: " +
-                        field_keys['satelliteCode'] + "\n\n" + "告警时间: " + datetime.now().strftime(
+                "title": field_keys['satelliteCode'] + report_value['measurement_name'] + "实时监测",
+                "text": "### 监测到事件: " + report_value['monitoring_id'] + "\n\n" + "分系统: " + report_value[
+                    'measurement_name'] + "  备注:" + report_value['message'] + "\n\n" + "遥测项: " + field_key + " 遥测值: " + str(
+                    values[field_key]) + "\n\n" + "\n\n" + "卫星代号: " +
+                        field_keys['satelliteCode'] + "\n\n" + "事件发现时间: " + datetime.now().strftime(
                     "%Y-%m-%d %H:%M:%S") + "\n\n" + "请 @" + str(phonelist) + " 关注"
 
             },
@@ -236,9 +222,9 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     # json_body = json.dumps(data, ensure_ascii=False).encode('utf-8')
     try:
         resp = requests.post(url + get_digest(dingtalk_secret), json=data, timeout=30)
-        logger.info("start sending to Dingtalk: '{}'".format(report_value['alert_id']))
+        logger.info("start sending to Dingtalk: '{}'".format(report_value['monitoring_id']))
     except BaseException as e:
-        logger.error("failed sending to Dingtalk: '{}', '{}'".format(report_value['alert_id'], e))
+        logger.error("failed sending to Dingtalk: '{}', '{}'".format(report_value['monitoring_id'], e))
         resp = e
     return resp
 

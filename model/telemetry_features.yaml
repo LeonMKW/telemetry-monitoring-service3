@@ -18,6 +18,7 @@ spacecraft:
   tm_all_GS2ABP:
     apid-0x050E:
       - TMK460
+      - TMK471
 ...
 
 ---
@@ -28,6 +29,7 @@ spacecraft:
   tm_all_GS2ABP:
     apid-0x050E:
       - TMK460
+      - TMK471
 ...
 
 ---
