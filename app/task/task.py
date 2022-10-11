@@ -156,70 +156,17 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     field_keys['satelliteCode'] = values['satelliteCode']
     field_key = report_value['field']
 
-    phonelist = [0]
-    if field_keys['satelliteCode'] == 'GS-1a':
-        phonelist = contact_data['all']['phone']
-    else:
-        if report_value['measurement_name'] == '姿轨控':
-            phonelist = contact_data['姿轨控']['phone']
-        elif report_value['measurement_name'] == "星务":
-            phonelist = contact_data['星务']['phone']
-        elif report_value['measurement_name'] == "热控":
-            phonelist = contact_data['热控']['phone']
-        elif report_value['measurement_name'] == "电源":
-            phonelist = contact_data['电源']['phone']
-        elif report_value['measurement_name'] == "姿轨控系统" or report_value['measurement_name'] == "固定区":
-            phonelist = "所有人"
-        else:
-            phonelist = "None"
-
-    if phonelist == "所有人":
-        data = {
+    data = {
             "msgtype": "markdown",
             "markdown": {
                 "title": "实时监测",
-                "text": "### " + field_keys['satelliteCode'] + "监测到事件: " + report_value['monitoring_id'] + "\n\n" +
-                        "分系统: " + report_value['measurement_name'] + "  备注:" + report_value['message'] + "\n\n" +
-                        "遥测项: " + field_key + " 遥测值: " +
-                        str(values[field_key]) + "\n\n" + "卫星代号: " + field_keys['satelliteCode'] + "\n\n" +
-                        "事件发现时间: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请 @所有人 关注"
-
-            },
-            "at": {
-                "atMobiles": [],
-                "isAtAll": True
-            }
-        }
-    elif phonelist == "None":
-        data = {
-            "msgtype": "markdown",
-            "markdown": {
-                "title": "实时监测",
-                "text": "### " + field_keys['satelliteCode'] + "监测到事件: " + report_value['monitoring_id'] + "\n\n" +
+                "text": "### " + field_keys['satelliteCode'] + ": " + "\n\n"
+                        + report_value['monitoring_id'] + "\n\n" +
                         "分系统: " + report_value['measurement_name'] + "  备注:" + report_value['message'] + "\n\n" +
                         "遥测项: " + field_key + " 遥测值: " +
                         str(values[field_key]) + "\n\n" + "卫星代号: " + field_keys['satelliteCode'] + "\n\n" +
                         "事件发现时间: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
             },
-        }
-    else:
-        data = {
-            "msgtype": "markdown",
-            "markdown": {
-                "title": "实时监测",
-                "text": "### " + field_keys['satelliteCode'] + "监测到事件: " + report_value['monitoring_id'] + "\n\n" +
-                        "分系统: " + report_value['measurement_name'] + "  备注:" + report_value['message'] + "\n\n" +
-                        "遥测项: " + field_key + " 遥测值: " +
-                        str(values[field_key]) + "\n\n" + "卫星代号: " + field_keys['satelliteCode'] + "\n\n" +
-                        "事件发现时间: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" +
-                        "请 @" + str(phonelist) + " 关注"
-
-            },
-            "at": {
-                "atMobiles": [
-                    phonelist
-                ]
-            }
         }
     # print(report_value)
     # json_body = json.dumps(data, ensure_ascii=False).encode('utf-8')

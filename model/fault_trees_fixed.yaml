@@ -15,28 +15,29 @@ FaultTree_TMK460:
     True: '轨控序列已上注-地面控制模式'
     False:
       TMK460 == 7:
-          True: '发现新的轨控策略-轨道降低模式'
+          True: '出现新的轨控策略-轨道降低模式'
           False:
             TMK460 == 6:
-              True: '发现新的轨控策略-轨道升高模式'
+              True: '出现新的轨控策略-轨道升高模式'
               False:
                 TMK460 == 5:
-                  True: '发现新的轨控策略-相位维持模式'
+                  True: '出现新的轨控策略-相位维持模式'
                   False:
                     TMK460 == 4:
-                      True: '发现新的轨控策略-相位置入模式'
+                      True: '出现新的轨控策略-相位置入模式'
                       False:
                         TMK460 == 3:
-                          True: '发现新的轨控策略-轨道冻结模式'
+                          True: '出现新的轨控策略-轨道冻结模式'
                           False:
                             TMK460 == 2:
-                              True: '发现新的轨控策略-面外调整模式'
+                              True: '出现新的轨控策略-面外调整模式'
                               False:
                                 TMK460 == 1:
-                                  True: '发现新的轨控策略-轨道转移模式'
+                                  True: '出现新的轨控策略-轨道转移模式'
                                   False: 'None'
 
 FaultTree_TMK471:
+
   TMK471 is not None and TMK471 == 1:
     True: '当前轨控序列-推力方向+X轨道抬升'
     False:
