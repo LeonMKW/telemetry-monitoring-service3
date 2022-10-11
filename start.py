@@ -29,7 +29,7 @@ app.app_context().push()
 logger = logging.getLogger(__name__)
 
 
-def healthy_check():
+def monitoring_check():
     # log time
     start = datetime.datetime.now()
 
@@ -84,9 +84,9 @@ def healthy_check():
     logger.info('do func take time: {}'.format(time_elapse))
 
 
-def dojob():
+def start_service():
     scheduler = BlockingScheduler()
-    scheduler.add_job(healthy_check, 'interval', seconds=15, max_instances=10, id='test_job1')
+    scheduler.add_job(monitoring_check, 'interval', seconds=15, max_instances=10, id='test_job1')
     scheduler.start()
 
 

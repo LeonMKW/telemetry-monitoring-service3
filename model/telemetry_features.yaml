@@ -38,15 +38,9 @@ satelliteCode:
 rule_version: GS2CP
 spacecraft:
   tm_all_GS2CP:
-    apid-0x00A4:
-      - TMR101
-      - TMR102
-      - TMR103
-      - TMR104
-  gen_features:
-    apid-None:
-      - TMS001C
-      - TMZ039C
+    apid-0x050E:
+      - TMK460
+      - TMK471
 ...
 
 ---
@@ -55,6 +49,7 @@ satelliteCode:
 rule_version: GS2
 spacecraft:
   tm_all_v02:
-    apid-0x00A4:
-      - TMS501
+    apid-0x050E:
+      - TMK460
+      - TMK471
 ...
