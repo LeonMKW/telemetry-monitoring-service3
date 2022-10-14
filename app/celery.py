@@ -32,16 +32,16 @@ def diagnosis_task(data, root, values, report_values, _influxdb, _client, _redis
     eval_res = traversal(data[root], values)
     if eval_res is None or eval_res == 'None':
         return
-    logger.info("find fault: '{}'".format(eval_res))
+    logger.info("listened events: '{}'".format(eval_res))
 
     # 40s 内曾经有不同时间戳源数据的异常报警
     # if not check_alert_interval(eval_res, _redis, 40, timestamp):
     # logger.info('No report within 20 second: {}'.format(eval_res))
     # return
 
-    # 60*10s 内曾经有过这个记录
-    if not check_key_interval(values['satelliteCode'] + eval_res, _redis, 60 * 10):
-        logger.info('Already reported within 10 min: {}'.format(eval_res))
+    # 60*12s = 720s, 12 mins 内曾经有过这个记录
+    if not check_key_interval(values['satelliteCode'] + eval_res, _redis, 60 * 12):
+        logger.info('Already reported within 12 min: {}'.format(eval_res))
         return
 
     if eval_res.split('-')[-1] == 'FATAL':

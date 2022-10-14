@@ -20,16 +20,16 @@ from pathlib import Path
 from apscheduler.schedulers.blocking import BlockingScheduler
 from app.task.telephone import telephone_call_get, telephone_call_post
 
-NODE_ENV = os.environ.get('NODE_ENV')
-if NODE_ENV is None:
-    print("Config input error:", NODE_ENV)
+PYTHON_ENV = os.environ.get('PYTHON_ENV')
+if PYTHON_ENV is None:
+    print("Config input error:", PYTHON_ENV)
     sys.exit()
-app = create_app(config_name=NODE_ENV.upper())
+app = create_app(config_name=PYTHON_ENV.upper())
 app.app_context().push()
 logger = logging.getLogger(__name__)
 
 
-def healthy_check():
+def monitoring_check():
     # log time
     start = datetime.datetime.now()
 
@@ -84,9 +84,9 @@ def healthy_check():
     logger.info('do func take time: {}'.format(time_elapse))
 
 
-def dojob():
+def start_service():
     scheduler = BlockingScheduler()
-    scheduler.add_job(healthy_check, 'interval', seconds=15, max_instances=10, id='test_job1')
+    scheduler.add_job(monitoring_check, 'interval', seconds=15, max_instances=10, id='test_job1')
     scheduler.start()
 
 
