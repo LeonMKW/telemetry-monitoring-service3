@@ -17,8 +17,8 @@ rule_version: GS2ABP
 spacecraft:
   tm_all_GS2ABP:
     apid-0x050E:
-      - TMK460
       - TMK471
+      - TMK472
 ...
 
 ---
@@ -28,8 +28,8 @@ rule_version: GS2ABP
 spacecraft:
   tm_all_GS2ABP:
     apid-0x050E:
-      - TMK460
       - TMK471
+      - TMK472
 ...
 
 ---
@@ -39,8 +39,8 @@ rule_version: GS2CP
 spacecraft:
   tm_all_GS2CP:
     apid-0x050E:
-      - TMK460
       - TMK471
+      - TMK472
 ...
 
 ---
@@ -50,6 +50,6 @@ rule_version: GS2
 spacecraft:
   tm_all_v02:
     apid-0x050E:
-      - TMK460
       - TMK471
+      - TMK472
 ...
