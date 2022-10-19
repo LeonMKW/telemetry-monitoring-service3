@@ -30,7 +30,7 @@ def load_influxdb_features(_influxdb, client, docs):
             feature_timestamp = dict()
             feature_values['satelliteCode'] = satelliteCode
             feature_values['rule_version'] = data['rule_version']
-            filters = 'where _satelliteCode = \'' + satelliteCode + '\' and time >= now() - 180s and time <= now()'
+            filters = 'where _satelliteCode = \'' + satelliteCode + '\' and time >= now() - 60s and time <= now()'
             for db_item in data:
                 if db_item in ('satelliteCode', 'rule_version'):
                     continue
@@ -155,8 +155,21 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     field_keys = dict()
     field_keys['satelliteCode'] = values['satelliteCode']
     field_key = report_value['field']
-
-    data = {
+    if field_key == 'TMK472':
+        data = {
+                "msgtype": "markdown",
+                "markdown": {
+                    "title": "实时监测",
+                    "text": "### " + field_keys['satelliteCode'] + ": " + "\n\n"
+                            + report_value['monitoring_id'] + "\n\n" +
+                            "分系统: " + report_value['measurement_name'] + "\n\n" +
+                            "当前序列点火开始时间UTC: " + str(datetime.utcfromtimestamp(values[field_key])) + "\n\n" +
+                            "卫星代号: " + field_keys['satelliteCode'] + "\n\n" +
+                            "事件发现时间: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
+                },
+        }
+    else:
+        data = {
             "msgtype": "markdown",
             "markdown": {
                 "title": "实时监测",
