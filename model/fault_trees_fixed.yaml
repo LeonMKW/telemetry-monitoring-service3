@@ -11,29 +11,32 @@ FaultTree_TMN201:
 version: GS2ABP
 
 FaultTree_TMK472:
-  TMK472 is not None and TMK472 != 0:
-    True :
-      TMK471 is not None and TMK471 == 1:
-        True: '出现轨控序列-推力方向+X轨道抬升'
-        False:
-          TMK471 == 2:
-            True : '出现轨控序列-推力方向-X轨道下降'
-            False :
-              TMK471 == 3:
-                True: '出现轨控序列-推力方向+Y'
+  TMK472C == 1:
+    True:
+      TMK472 != 0:
+        True:
+          TMK471 is not None and TMK471 == 1:
+            True: '出现轨控序列-推力方向+X轨道抬升'
+            False:
+              TMK471 == 2:
+                True: '出现轨控序列-推力方向-X轨道下降'
                 False:
-                  TMK471 == 4:
-                    True: '出现轨控序列-推力方向-Y'
+                  TMK471 == 3:
+                    True: '出现轨控序列-推力方向+Y'
                     False:
-                      TMK471 == 5:
-                        True: '出现轨控序列-推力方向+Z'
+                      TMK471 == 4:
+                        True: '出现轨控序列-推力方向-Y'
                         False:
-                          TMK471 == 6:
-                            True: '出现轨控序列-推力方向-Z'
+                          TMK471 == 5:
+                            True: '出现轨控序列-推力方向+Z'
                             False:
-                              TMK471 == 7:
-                                True: '出现轨控序列-飘飞'
-                                False : 'None'
+                              TMK471 == 6:
+                                True: '出现轨控序列-推力方向-Z'
+                                False:
+                                  TMK471 == 7:
+                                    True: '出现轨控序列-飘飞'
+                                    False: 'None'
+        False: '当前轨控序列已消失'
     False: 'None'
 ...
 
@@ -41,29 +44,32 @@ FaultTree_TMK472:
 version: GS2CP
 
 FaultTree_TMK472:
-  TMK472 is not None and TMK472 != 0:
-    True :
-      TMK471 is not None and TMK471 == 1:
-        True: '出现轨控序列-推力方向+X轨道抬升'
-        False:
-          TMK471 == 2:
-            True : '出现轨控序列-推力方向-X轨道下降'
-            False :
-              TMK471 == 3:
-                True: '出现轨控序列-推力方向+Y'
+  TMK472C == 1:
+    True:
+      TMK472 != 0:
+        True:
+          TMK471 is not None and TMK471 == 1:
+            True: '出现轨控序列-推力方向+X轨道抬升'
+            False:
+              TMK471 == 2:
+                True: '出现轨控序列-推力方向-X轨道下降'
                 False:
-                  TMK471 == 4:
-                    True: '出现轨控序列-推力方向-Y'
+                  TMK471 == 3:
+                    True: '出现轨控序列-推力方向+Y'
                     False:
-                      TMK471 == 5:
-                        True: '出现轨控序列-推力方向+Z'
+                      TMK471 == 4:
+                        True: '出现轨控序列-推力方向-Y'
                         False:
-                          TMK471 == 6:
-                            True: '出现轨控序列-推力方向-Z'
+                          TMK471 == 5:
+                            True: '出现轨控序列-推力方向+Z'
                             False:
-                              TMK471 == 7:
-                                True: '出现轨控序列-飘飞'
-                                False : 'None'
+                              TMK471 == 6:
+                                True: '出现轨控序列-推力方向-Z'
+                                False:
+                                  TMK471 == 7:
+                                    True: '出现轨控序列-飘飞'
+                                    False: 'None'
+        False: '当前轨控序列已消失'
     False: 'None'
 ...
 
@@ -71,29 +77,32 @@ FaultTree_TMK472:
 version: GS2
 
 FaultTree_TMK472:
-  TMK472 is not None and TMK472 != 0:
-    True :
-      TMK471 is not None and TMK471 == 1:
-        True: '出现轨控序列-推力方向+X轨道抬升'
-        False:
-          TMK471 == 2:
-            True : '出现轨控序列-推力方向-X轨道下降'
-            False :
-              TMK471 == 3:
-                True: '出现轨控序列-推力方向+Y'
+  TMK472C == 1:
+    True:
+      TMK472 != 0:
+        True:
+          TMK471 is not None and TMK471 == 1:
+            True: '出现轨控序列-推力方向+X轨道抬升'
+            False:
+              TMK471 == 2:
+                True: '出现轨控序列-推力方向-X轨道下降'
                 False:
-                  TMK471 == 4:
-                    True: '出现轨控序列-推力方向-Y'
+                  TMK471 == 3:
+                    True: '出现轨控序列-推力方向+Y'
                     False:
-                      TMK471 == 5:
-                        True: '出现轨控序列-推力方向+Z'
+                      TMK471 == 4:
+                        True: '出现轨控序列-推力方向-Y'
                         False:
-                          TMK471 == 6:
-                            True: '出现轨控序列-推力方向-Z'
+                          TMK471 == 5:
+                            True: '出现轨控序列-推力方向+Z'
                             False:
-                              TMK471 == 7:
-                                True: '出现轨控序列-飘飞'
-                                False : 'None'
+                              TMK471 == 6:
+                                True: '出现轨控序列-推力方向-Z'
+                                False:
+                                  TMK471 == 7:
+                                    True: '出现轨控序列-飘飞'
+                                    False: 'None'
+        False: '当前轨控序列已消失'
     False: 'None'
 ...
 

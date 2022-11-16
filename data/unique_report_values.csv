@@ -7,3 +7,4 @@ monitoring_id,measurement,measurement_name,field,field_name,message
 出现轨控序列-推力方向+Z,PPU,推进,TMK472,当前轨控序列,无
 出现轨控序列-推力方向-Z,PPU,推进,TMK472,当前轨控序列,无
 出现轨控序列-飘飞,PPU,推进,TMK472,当前轨控序列,无
+当前轨控序列已消失,PPU,推进,TMK472,当前轨控序列,无
