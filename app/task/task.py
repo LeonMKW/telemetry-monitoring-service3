@@ -5,7 +5,8 @@ from flask import Flask
 import requests
 import yaml
 import json
-from datetime import datetime
+from datetime import datetime as dt
+from datetime import timezone
 from app.utils.db import Influxdb, Redis
 from app.utils.feature import feature_filter
 
@@ -30,7 +31,7 @@ def load_influxdb_features(_influxdb, client, docs):
             feature_timestamp = dict()
             feature_values['satelliteCode'] = satelliteCode
             feature_values['rule_version'] = data['rule_version']
-            filters = 'where _satelliteCode = \'' + satelliteCode + '\' and time >= now() - 60s and time <= now()'
+            filters = 'where _satelliteCode = \'' + satelliteCode + '\' and time >= now() - 30s and time <= now()'
             for db_item in data:
                 if db_item in ('satelliteCode', 'rule_version'):
                     continue
@@ -118,7 +119,7 @@ def write_alerts_to_influxdb(_influxdb, _client, report_value, values):
     json_body = [
         {
             "measurement": "monitors",
-            "time": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
+            "time": dt.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
             "tags": tag_keys,
             "fields": field_keys
         }
@@ -155,19 +156,33 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     field_keys = dict()
     field_keys['satelliteCode'] = values['satelliteCode']
     field_key = report_value['field']
+    gap = dt.fromtimestamp(values[field_key], tz=timezone.utc) - dt.now(timezone.utc)
     if field_key == 'TMK472':
-        data = {
+        if report_value['monitoring_id'] == '当前轨控序列已消失':
+            data = {
                 "msgtype": "markdown",
                 "markdown": {
                     "title": "实时监测",
                     "text": "### " + field_keys['satelliteCode'] + ": " + "\n\n"
                             + report_value['monitoring_id'] + "\n\n" +
                             "分系统: " + report_value['measurement_name'] + "\n\n" +
-                            "当前序列点火开始时间UTC: " + str(datetime.utcfromtimestamp(values[field_key])) + "\n\n" +
-                            "卫星代号: " + field_keys['satelliteCode'] + "\n\n" +
-                            "事件发现时间: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
-                },
-        }
+                            "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
+                }
+            }
+        else:
+            data = {
+                "msgtype": "markdown",
+                "markdown": {
+                    "title": "实时监测",
+                    "text": "### " + field_keys['satelliteCode'] + ": " + "\n\n"
+                            + report_value['monitoring_id'] + "\n\n" +
+                            "分系统: " + report_value['measurement_name'] + "\n\n" +
+                            "当前序列点火开始时间UTC: " + str(dt.fromtimestamp(values[field_key],
+                                                                     tz=timezone.utc)) + "\n\n" +
+                            "距离点火倒计时: " + str(gap) + "\n\n" +
+                            "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
+                }
+            }
     else:
         data = {
             "msgtype": "markdown",
@@ -178,7 +193,7 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
                         "分系统: " + report_value['measurement_name'] + "  备注:" + report_value['message'] + "\n\n" +
                         "遥测项: " + field_key + " 遥测值: " +
                         str(values[field_key]) + "\n\n" + "卫星代号: " + field_keys['satelliteCode'] + "\n\n" +
-                        "事件发现时间: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
+                        "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
             },
         }
     # print(report_value)
