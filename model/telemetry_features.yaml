@@ -77,20 +77,6 @@ spacecraft:
       - TMK2311
   monitor_features:
     apid-None:
-      - TMK2311C
-...
-
----
-satelliteCode:
-  - GS-NY01
-rule_version: NYGS
-spacecraft:
-  tm_all_NYGS:
-    apid-0x0501:
-      - TMK2308
-      - TMK2311
-  monitor_features:
-    apid-None:
       - TMK2311M
 ...
 
