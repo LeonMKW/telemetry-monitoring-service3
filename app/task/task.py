@@ -157,7 +157,9 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     field_keys['satelliteCode'] = values['satelliteCode']
     field_key = report_value['field']
     gap = round((dt.fromtimestamp(values[field_key], tz=timezone.utc) - dt.now(timezone.utc)).total_seconds())
-    if report_value['monitoring_id'] == '当前轨控序列已消失':
+    if report_value['monitoring_id'] == '当前轨控序列已消失-TMK472' or \
+            report_value['monitoring_id'] == '当前轨控序列已消失-TMK2311' or \
+            report_value['monitoring_id'] == '当前轨控序列已消失-TMK2012':
         data = {
             "msgtype": "markdown",
             "markdown": {
