@@ -151,38 +151,25 @@ def get_digest(dingtalk_secret):
     return f"&timestamp={timestamp}&sign={sign}"
 
 
-def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secret, contact_data, phonelist=None):
+def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secret):
     url = dingtalk_host
     field_keys = dict()
     field_keys['satelliteCode'] = values['satelliteCode']
     field_key = report_value['field']
-    gap = dt.fromtimestamp(values[field_key], tz=timezone.utc) - dt.now(timezone.utc)
-    if field_key == 'TMK472':
-        if report_value['monitoring_id'] == '当前轨控序列已消失':
-            data = {
-                "msgtype": "markdown",
-                "markdown": {
-                    "title": "实时监测",
-                    "text": "### " + field_keys['satelliteCode'] + ": " + "\n\n"
-                            + report_value['monitoring_id'] + "\n\n" +
-                            "分系统: " + report_value['measurement_name'] + "\n\n" +
-                            "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
-                }
+    gap = round((dt.fromtimestamp(values[field_key], tz=timezone.utc) - dt.now(timezone.utc)).total_seconds())
+    if report_value['monitoring_id'] == '当前轨控序列已消失-TMK472' or \
+            report_value['monitoring_id'] == '当前轨控序列已消失-TMK2311' or \
+            report_value['monitoring_id'] == '当前轨控序列已消失-TMK2012':
+        data = {
+            "msgtype": "markdown",
+            "markdown": {
+                "title": "实时监测",
+                "text": "### " + field_keys['satelliteCode'] + ": " + "\n\n" +
+                        "当前轨控序列已消失" + "\n\n" +
+                        "分系统: " + report_value['measurement_name'] + "\n\n" +
+                        "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
             }
-        else:
-            data = {
-                "msgtype": "markdown",
-                "markdown": {
-                    "title": "实时监测",
-                    "text": "### " + field_keys['satelliteCode'] + ": " + "\n\n"
-                            + report_value['monitoring_id'] + "\n\n" +
-                            "分系统: " + report_value['measurement_name'] + "\n\n" +
-                            "当前序列点火开始时间UTC: " + str(dt.fromtimestamp(values[field_key],
-                                                                     tz=timezone.utc)) + "\n\n" +
-                            "距离点火倒计时: " + str(gap) + "\n\n" +
-                            "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
-                }
-            }
+        }
     else:
         data = {
             "msgtype": "markdown",
@@ -190,12 +177,13 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
                 "title": "实时监测",
                 "text": "### " + field_keys['satelliteCode'] + ": " + "\n\n"
                         + report_value['monitoring_id'] + "\n\n" +
-                        "分系统: " + report_value['measurement_name'] + "  备注:" + report_value['message'] + "\n\n" +
-                        "遥测项: " + field_key + " 遥测值: " +
-                        str(values[field_key]) + "\n\n" + "卫星代号: " + field_keys['satelliteCode'] + "\n\n" +
+                        "分系统: " + report_value['measurement_name'] + "\n\n" +
+                        "最近序列点火开始北京时间: " + str(dt.fromtimestamp(values[field_key])) + "\n\n" +
+                        "距离点火倒计时(s): " + str(gap) + "\n\n" +
                         "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
-            },
+            }
         }
+
     # print(report_value)
     # json_body = json.dumps(data, ensure_ascii=False).encode('utf-8')
     try:

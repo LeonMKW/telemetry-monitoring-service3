@@ -50,8 +50,7 @@ def diagnosis_task(data, root, values, report_values, _influxdb, _client, _redis
     # output to influxdb
     write_alerts_to_influxdb(_influxdb, _client, report_value, values)
     # output to Dingtalk
-    output_alerts_to_Dingtalk(report_value, values, app.config['DINGTALK_HOST'], app.config['DINGTALK_SECRET'],
-                              contact_data)
+    output_alerts_to_Dingtalk(report_value, values, app.config['DINGTALK_HOST'], app.config['DINGTALK_SECRET'])
 
 
 @celery_app.task(name="task.send_info")

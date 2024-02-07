@@ -65,3 +65,45 @@ spacecraft:
     apid-None:
       - TMK472C
 ...
+
+---
+satelliteCode:
+  - GS-NY01
+rule_version: NYGS
+spacecraft:
+  tm_all_NYGS:
+    apid-0x0501:
+      - TMK2308
+      - TMK2311
+  monitor_features:
+    apid-None:
+      - TMK2311M
+...
+
+---
+satelliteCode:
+  - AS02
+rule_version: ASvast01
+spacecraft:
+  tm_all_ASvast01:
+    apid-0x0684:
+      - TMK2012
+      - TMK2302
+  monitor_features:
+    apid-None:
+      - TMK2012M
+...
+
+---
+satelliteCode:
+  - AS03
+rule_version: ASinfra01
+spacecraft:
+  tm_all_ASinfra01:
+    apid-0x0684:
+      - TMK2012
+      - TMK2302
+  monitor_features:
+    apid-None:
+      - TMK2012M
+...
