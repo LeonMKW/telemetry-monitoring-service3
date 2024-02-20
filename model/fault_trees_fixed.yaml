@@ -144,22 +144,22 @@ FaultTree_TMK2012:
     True:
       TMK2012 != 0:
         True:
-          TMK2302 is not None and TMK2302 == 1:
+          TMK2302 is not None and TMK2302 == 0:
             True: '出现轨控序列-TMK2012-推力方向+X轨道抬升'
             False:
-              TMK2302 == 2:
+              TMK2302 == 1:
                 True: '出现轨控序列-TMK2012-推力方向-X轨道下降'
                 False:
-                  TMK2302 == 3:
+                  TMK2302 == 2:
                     True: '出现轨控序列-TMK2012-推力方向+Y'
                     False:
-                      TMK2302 == 4:
+                      TMK2302 == 3:
                         True: '出现轨控序列-TMK2012-推力方向-Y'
                         False:
-                          TMK2302 == 5:
+                          TMK2302 == 4:
                             True: '出现轨控序列-TMK2012-推力方向+Z'
                             False:
-                              TMK2302 == 6:
+                              TMK2302 == 5:
                                 True: '出现轨控序列-TMK2012-推力方向-Z'
                                 False: 'None'
         False: '当前轨控序列已消失-TMK2012'
@@ -174,22 +174,22 @@ FaultTree_TMK2012:
     True:
       TMK2012 != 0:
         True:
-          TMK2302 is not None and TMK2302 == 1:
+          TMK2302 is not None and TMK2302 == 0:
             True: '出现轨控序列-TMK2012-推力方向+X轨道抬升'
             False:
-              TMK2302 == 2:
+              TMK2302 == 1:
                 True: '出现轨控序列-TMK2012-推力方向-X轨道下降'
                 False:
-                  TMK2302 == 3:
+                  TMK2302 == 2:
                     True: '出现轨控序列-TMK2012-推力方向+Y'
                     False:
-                      TMK2302 == 4:
+                      TMK2302 == 3:
                         True: '出现轨控序列-TMK2012-推力方向-Y'
                         False:
-                          TMK2302 == 5:
+                          TMK2302 == 4:
                             True: '出现轨控序列-TMK2012-推力方向+Z'
                             False:
-                              TMK2302 == 6:
+                              TMK2302 == 5:
                                 True: '出现轨控序列-TMK2012-推力方向-Z'
                                 False: 'None'
         False: '当前轨控序列已消失-TMK2012'
