@@ -187,7 +187,6 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             "markdown": {
                 "title": "实时监测",
                 "text": "### " + field_keys['satelliteCode'] + "当前轨控序列已消失" + "\n\n" +
-                        "分系统: " + report_value['measurement_name'] + "\n\n" +
                         "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
             }
         }
