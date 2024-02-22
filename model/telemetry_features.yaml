@@ -19,6 +19,7 @@ spacecraft:
     apid-0x050E:
       - TMK471
       - TMK472
+      - TMK473
   monitor_features:
     apid-None:
       - TMK472C
@@ -33,6 +34,7 @@ spacecraft:
     apid-0x050E:
       - TMK471
       - TMK472
+      - TMK473
   monitor_features:
     apid-None:
       - TMK472C
@@ -47,6 +49,7 @@ spacecraft:
     apid-0x050E:
       - TMK471
       - TMK472
+      - TMK473
   monitor_features:
     apid-None:
       - TMK472C
@@ -61,6 +64,7 @@ spacecraft:
     apid-0x050E:
       - TMK471
       - TMK472
+      - TMK473
   monitor_features:
     apid-None:
       - TMK472C
@@ -75,6 +79,7 @@ spacecraft:
     apid-0x0501:
       - TMK2308
       - TMK2311
+      - TMK2314
   monitor_features:
     apid-None:
       - TMK2311M
@@ -88,6 +93,7 @@ spacecraft:
   tm_all_ASvast01:
     apid-0x0684:
       - TMK2012
+      - TMK2013
       - TMK2302
   monitor_features:
     apid-None:
@@ -102,6 +108,7 @@ spacecraft:
   tm_all_ASinfra01:
     apid-0x0684:
       - TMK2012
+      - TMK2013
       - TMK2302
   monitor_features:
     apid-None:
