@@ -16,22 +16,22 @@ FaultTree_TMK472:
       TMK472 != 0:
         True:
           TMK471 is not None and TMK471 == 1:
-            True: '出现轨控序列-推力方向+X轨道抬升'
+            True: '出现轨控序列-推力方向+X(轨道抬升)'
             False:
               TMK471 == 2:
-                True: '出现轨控序列-推力方向-X轨道下降'
+                True: '出现轨控序列-推力方向-X(轨道下降)'
                 False:
                   TMK471 == 3:
-                    True: '出现轨控序列-推力方向+Y'
+                    True: '出现轨控序列-推力方向+Y(轨道转移)'
                     False:
                       TMK471 == 4:
-                        True: '出现轨控序列-推力方向-Y'
+                        True: '出现轨控序列-推力方向-Y(轨道转移)'
                         False:
                           TMK471 == 5:
-                            True: '出现轨控序列-推力方向+Z'
+                            True: '出现轨控序列-推力方向+Z(轨道转移)'
                             False:
                               TMK471 == 6:
-                                True: '出现轨控序列-推力方向-Z'
+                                True: '出现轨控序列-推力方向-Z(轨道转移)'
                                 False:
                                   TMK471 == 7:
                                     True: '出现轨控序列-飘飞'
@@ -49,22 +49,22 @@ FaultTree_TMK472:
       TMK472 != 0:
         True:
           TMK471 is not None and TMK471 == 1:
-            True: '出现轨控序列-推力方向+X轨道抬升'
+            True: '出现轨控序列-推力方向+X(轨道抬升)'
             False:
               TMK471 == 2:
-                True: '出现轨控序列-推力方向-X轨道下降'
+                True: '出现轨控序列-推力方向-X(轨道下降)'
                 False:
                   TMK471 == 3:
-                    True: '出现轨控序列-推力方向+Y'
+                    True: '出现轨控序列-推力方向+Y(轨道转移)'
                     False:
                       TMK471 == 4:
-                        True: '出现轨控序列-推力方向-Y'
+                        True: '出现轨控序列-推力方向-Y(轨道转移)'
                         False:
                           TMK471 == 5:
-                            True: '出现轨控序列-推力方向+Z'
+                            True: '出现轨控序列-推力方向+Z(轨道转移)'
                             False:
                               TMK471 == 6:
-                                True: '出现轨控序列-推力方向-Z'
+                                True: '出现轨控序列-推力方向-Z(轨道转移)'
                                 False:
                                   TMK471 == 7:
                                     True: '出现轨控序列-飘飞'
@@ -82,22 +82,22 @@ FaultTree_TMK472:
       TMK472 != 0:
         True:
           TMK471 is not None and TMK471 == 1:
-            True: '出现轨控序列-推力方向+X轨道抬升'
+            True: '出现轨控序列-推力方向+X(轨道抬升)'
             False:
               TMK471 == 2:
-                True: '出现轨控序列-推力方向-X轨道下降'
+                True: '出现轨控序列-推力方向-X(轨道下降)'
                 False:
                   TMK471 == 3:
-                    True: '出现轨控序列-推力方向+Y'
+                    True: '出现轨控序列-推力方向+Y(轨道转移)'
                     False:
                       TMK471 == 4:
-                        True: '出现轨控序列-推力方向-Y'
+                        True: '出现轨控序列-推力方向-Y(轨道转移)'
                         False:
                           TMK471 == 5:
-                            True: '出现轨控序列-推力方向+Z'
+                            True: '出现轨控序列-推力方向+Z(轨道转移)'
                             False:
                               TMK471 == 6:
-                                True: '出现轨控序列-推力方向-Z'
+                                True: '出现轨控序列-推力方向-Z(轨道转移)'
                                 False:
                                   TMK471 == 7:
                                     True: '出现轨控序列-飘飞'
@@ -115,22 +115,22 @@ FaultTree_TMK2311:
       TMK2311 != 0:
         True:
           TMK2308 is not None and TMK2308 == 1:
-            True: '出现轨控序列-TMK2311-推力方向+X轨道抬升'
+            True: '出现轨控序列-TMK2311-推力方向+X(轨道抬升)'
             False:
               TMK2308 == 2:
-                True: '出现轨控序列-TMK2311-推力方向-X轨道下降'
+                True: '出现轨控序列-TMK2311-推力方向-X(轨道下降)'
                 False:
                   TMK2308 == 3:
-                    True: '出现轨控序列-TMK2311-推力方向+Y'
+                    True: '出现轨控序列-TMK2311-推力方向+Y(轨道转移)'
                     False:
                       TMK2308 == 4:
-                        True: '出现轨控序列-TMK2311-推力方向-Y'
+                        True: '出现轨控序列-TMK2311-推力方向-Y(轨道转移)'
                         False:
                           TMK2308 == 5:
-                            True: '出现轨控序列-TMK2311-推力方向+Z'
+                            True: '出现轨控序列-TMK2311-推力方向+Z(轨道转移)'
                             False:
                               TMK2308 == 6:
-                                True: '出现轨控序列-TMK2311-推力方向-Z'
+                                True: '出现轨控序列-TMK2311-推力方向-Z(轨道转移)'
                                 False: 'None'
         False: '当前轨控序列已消失-TMK2311'
     False: 'None'
@@ -144,23 +144,23 @@ FaultTree_TMK2012:
     True:
       TMK2012 != 0:
         True:
-          TMK2302 is not None and TMK2302 == 1:
-            True: '出现轨控序列-TMK2012-推力方向+X轨道抬升'
+          TMK2302 is not None and TMK2302 == 0:
+            True: '出现轨控序列-TMK2012-推力方向+X(轨道抬升)'
             False:
-              TMK2302 == 2:
-                True: '出现轨控序列-TMK2012-推力方向-X轨道下降'
+              TMK2302 == 1:
+                True: '出现轨控序列-TMK2012-推力方向-X(轨道下降)'
                 False:
-                  TMK2302 == 3:
-                    True: '出现轨控序列-TMK2012-推力方向+Y'
+                  TMK2302 == 2:
+                    True: '出现轨控序列-TMK2012-推力方向+Y(轨道转移)'
                     False:
-                      TMK2302 == 4:
-                        True: '出现轨控序列-TMK2012-推力方向-Y'
+                      TMK2302 == 3:
+                        True: '出现轨控序列-TMK2012-推力方向-Y(轨道转移)'
                         False:
-                          TMK2302 == 5:
-                            True: '出现轨控序列-TMK2012-推力方向+Z'
+                          TMK2302 == 4:
+                            True: '出现轨控序列-TMK2012-推力方向+Z(轨道转移)'
                             False:
-                              TMK2302 == 6:
-                                True: '出现轨控序列-TMK2012-推力方向-Z'
+                              TMK2302 == 5:
+                                True: '出现轨控序列-TMK2012-推力方向-Z(轨道转移)'
                                 False: 'None'
         False: '当前轨控序列已消失-TMK2012'
     False: 'None'
@@ -174,23 +174,23 @@ FaultTree_TMK2012:
     True:
       TMK2012 != 0:
         True:
-          TMK2302 is not None and TMK2302 == 1:
-            True: '出现轨控序列-TMK2012-推力方向+X轨道抬升'
+          TMK2302 is not None and TMK2302 == 0:
+            True: '出现轨控序列-TMK2012-推力方向+X(轨道抬升)'
             False:
-              TMK2302 == 2:
-                True: '出现轨控序列-TMK2012-推力方向-X轨道下降'
+              TMK2302 == 1:
+                True: '出现轨控序列-TMK2012-推力方向-X(轨道下降)'
                 False:
-                  TMK2302 == 3:
-                    True: '出现轨控序列-TMK2012-推力方向+Y'
+                  TMK2302 == 2:
+                    True: '出现轨控序列-TMK2012-推力方向+Y(轨道转移)'
                     False:
-                      TMK2302 == 4:
-                        True: '出现轨控序列-TMK2012-推力方向-Y'
+                      TMK2302 == 3:
+                        True: '出现轨控序列-TMK2012-推力方向-Y(轨道转移)'
                         False:
-                          TMK2302 == 5:
-                            True: '出现轨控序列-TMK2012-推力方向+Z'
+                          TMK2302 == 4:
+                            True: '出现轨控序列-TMK2012-推力方向+Z(轨道转移)'
                             False:
-                              TMK2302 == 6:
-                                True: '出现轨控序列-TMK2012-推力方向-Z'
+                              TMK2302 == 5:
+                                True: '出现轨控序列-TMK2012-推力方向-Z(轨道转移)'
                                 False: 'None'
         False: '当前轨控序列已消失-TMK2012'
     False: 'None'
