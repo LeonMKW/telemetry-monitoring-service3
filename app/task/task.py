@@ -31,7 +31,7 @@ def load_influxdb_features(_influxdb, client, docs):
             feature_timestamp = dict()
             feature_values['satelliteCode'] = satelliteCode
             feature_values['rule_version'] = data['rule_version']
-            filters = 'where _satelliteCode = \'' + satelliteCode + '\' and time >= now() - 30s and time <= now()'
+            filters = 'where _satelliteCode = \'' + satelliteCode + '\' and time >= now() - 120s and time <= now()'
             for db_item in data:
                 if db_item in ('satelliteCode', 'rule_version'):
                     continue
@@ -49,14 +49,6 @@ def load_influxdb_features(_influxdb, client, docs):
                         for item in points:
                             feature_timestamp[item] = timestamp
                         feature_values.update(points)
-
-            filters1 = 'where _satelliteCode = \'' + satelliteCode + '\' and time > now() - 60m  and time < now()'
-            points1 = _influxdb.get_last(client, 'operation', ['TTC_end'], filters1, limit=feature_limit)
-            if len(points1) == 0:
-                pass
-            else:
-                points = points1[0]
-                feature_values.update(points)
 
             feature_value_list.append((feature_values, feature_timestamp))
     return feature_value_list
@@ -89,7 +81,6 @@ def traversal(nodes, values):
 
 
 def write_alerts_to_influxdb(_influxdb, _client, report_value, values):
-
     tag_keys = dict()
     tag_keys['monitoringID'] = report_value['monitoring_id']
     tag_keys['fieldName'] = report_value['field']

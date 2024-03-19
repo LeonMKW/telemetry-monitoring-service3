@@ -7,7 +7,7 @@ from os import environ
 
 from app.utils.db import Influxdb, Redis
 
-from app.celery import diagnosis_task, send_start_info
+from app.celery import diagnosis_task
 from app.task.task import load_influxdb_features
 from app.factory import create_app
 from data.gen_data import get_report_values, get_contact_numbers
