@@ -39,8 +39,8 @@ def diagnosis_task(data, root, values, report_values, _influxdb, _client, _redis
     # logger.info('No report within 20 second: {}'.format(eval_res))
     # return
 
-    # 150*1s = 150s, 2min30s 内曾经有过这个记录
-    if not check_key_interval(values['satelliteCode'] + eval_res, _redis, 60 * 1):
+    # 40*1s = 40s, 40s 内曾经有过这个记录
+    if not check_key_interval(values['satelliteCode'] + eval_res, _redis, 40 * 1):
         logger.info('Already reported within 1 min: {}'.format(eval_res))
         return
 
