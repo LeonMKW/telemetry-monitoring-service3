@@ -36,7 +36,13 @@ FaultTree_TMK472:
                                   TMK471 == 7:
                                     True: '出现轨控序列-飘飞'
                                     False: 'None'
-        False: '当前轨控序列已消失-TMK472'
+        False:
+          TMK118 == 6:
+            True: '当前轨控序列正常结束-TMK472'
+            False:
+              TMK118 == 7:
+                True: '当前轨控序列异常结束-TMK472'
+                False: 'None'
     False: 'None'
 ...
 
@@ -69,8 +75,15 @@ FaultTree_TMK472:
                                   TMK471 == 7:
                                     True: '出现轨控序列-飘飞'
                                     False: 'None'
-        False: '当前轨控序列已消失-TMK472'
+        False:
+          TMK118 == 6:
+            True: '当前轨控序列正常结束-TMK472'
+            False:
+              TMK118 == 7:
+                True: '当前轨控序列异常结束-TMK472'
+                False: 'None'
     False: 'None'
+...
 ...
 
 ---
@@ -102,8 +115,15 @@ FaultTree_TMK472:
                                   TMK471 == 7:
                                     True: '出现轨控序列-飘飞'
                                     False: 'None'
-        False: '当前轨控序列已消失-TMK472'
+        False:
+          TMK118 == 6:
+            True: '当前轨控序列正常结束-TMK472'
+            False:
+              TMK118 == 7:
+                True: '当前轨控序列异常结束-TMK472'
+                False: 'None'
     False: 'None'
+...
 ...
 
 ---

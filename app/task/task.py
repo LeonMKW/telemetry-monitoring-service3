@@ -31,7 +31,7 @@ def load_influxdb_features(_influxdb, client, docs):
             feature_timestamp = dict()
             feature_values['satelliteCode'] = satelliteCode
             feature_values['rule_version'] = data['rule_version']
-            filters = 'where _satelliteCode = \'' + satelliteCode + '\' and time >= now() - 30s and time <= now()'
+            filters = 'where _satelliteCode = \'' + satelliteCode + '\' and time >= now() - 120s and time <= now()'
             for db_item in data:
                 if db_item in ('satelliteCode', 'rule_version'):
                     continue
