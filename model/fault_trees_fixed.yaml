@@ -84,7 +84,6 @@ FaultTree_TMK472:
                 False: 'None'
     False: 'None'
 ...
-...
 
 ---
 version: GS2
@@ -123,7 +122,6 @@ FaultTree_TMK472:
                 True: '当前轨控序列异常结束-TMK472'
                 False: 'None'
     False: 'None'
-...
 ...
 
 ---
