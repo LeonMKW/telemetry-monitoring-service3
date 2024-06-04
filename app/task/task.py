@@ -170,14 +170,25 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     if direction:
         direction = direction.replace("推力方向", "推力方向 : ")
 
-    if report_value['monitoring_id'] == '当前轨控序列已消失-TMK472' or \
+    if report_value['monitoring_id'] == '当前轨控序列正常结束-TMK472' or \
+            report_value['monitoring_id'] == '当前轨控序列正常结束-TMK2012' or \
             report_value['monitoring_id'] == '当前轨控序列已消失-TMK2311' or \
             report_value['monitoring_id'] == '当前轨控序列已消失-TMK2012':
         data = {
             "msgtype": "markdown",
             "markdown": {
                 "title": "实时监测",
-                "text": "### " + field_keys['satelliteCode'] + "当前轨控序列已消失" + "\n\n" +
+                "text": "### " + field_keys['satelliteCode'] + "当前轨控序列正常结束" + "\n\n" +
+                        "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
+            }
+        }
+    elif report_value['monitoring_id'] == '当前轨控序列异常结束-TMK472' or \
+            report_value['monitoring_id'] == '当前轨控序列异常结束-TMK2012':
+        data = {
+            "msgtype": "markdown",
+            "markdown": {
+                "title": "实时监测",
+                "text": "### " + field_keys['satelliteCode'] + "当前轨控序列异常结束" + "\n\n" +
                         "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
             }
         }
