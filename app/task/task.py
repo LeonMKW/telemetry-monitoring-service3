@@ -147,22 +147,6 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     start_field_key = report_value['field']
     end_field_key = report_value['end']
 
-    start_time = dt.fromtimestamp(values[start_field_key], tz=timezone.utc)
-    current_time = dt.now(timezone.utc)
-    gap_seconds = round((start_time - current_time).total_seconds())
-
-    # Convert the gap in seconds into days, hours, minutes, and seconds
-    days = gap_seconds // (24 * 3600)
-    hours = (gap_seconds % (24 * 3600)) // 3600
-    minutes = (gap_seconds % 3600) // 60
-    seconds = gap_seconds % 60
-
-    # Construct the gap string
-    gap = f"{days} 天 {hours} 时 {minutes} 分 {seconds} 秒"
-    # start end
-    start_time_beijing = dt.fromtimestamp(values[start_field_key])
-    end_time_beijing = dt.fromtimestamp(values[end_field_key])
-    time_gap_seconds = round((end_time_beijing - start_time_beijing).total_seconds())
     # seperate monitor info
     parts = report_value['monitoring_id'].split('-', 1)
     direction = parts[1] if len(parts) > 1 else ''
@@ -193,6 +177,23 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             }
         }
     else:
+        start_time = dt.fromtimestamp(values[start_field_key], tz=timezone.utc)
+        current_time = dt.now(timezone.utc)
+        gap_seconds = round((start_time - current_time).total_seconds())
+
+        # Convert the gap in seconds into days, hours, minutes, and seconds
+        days = gap_seconds // (24 * 3600)
+        hours = (gap_seconds % (24 * 3600)) // 3600
+        minutes = (gap_seconds % 3600) // 60
+        seconds = gap_seconds % 60
+
+        # Construct the gap string
+        gap = f"{days} 天 {hours} 时 {minutes} 分 {seconds} 秒"
+        # start end
+        start_time_beijing = dt.fromtimestamp(values[start_field_key])
+        end_time_beijing = dt.fromtimestamp(values[end_field_key])
+        time_gap_seconds = round((end_time_beijing - start_time_beijing).total_seconds())
+
         data = {
             "msgtype": "markdown",
             "markdown": {
