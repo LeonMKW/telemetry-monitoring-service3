@@ -184,7 +184,7 @@ FaultTree_TMK2012:
           TMK5185 == 6:
             True: '当前轨控序列正常结束-TMK2012'
             False:
-              TMK5185 = 7:
+              TMK5185 == 7:
                 True: '当前轨控序列异常结束-TMK2012'
                 False: 'None'
     False: 'None'
