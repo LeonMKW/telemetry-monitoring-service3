@@ -36,7 +36,13 @@ FaultTree_TMK472:
                                   TMK471 == 7:
                                     True: '出现轨控序列-飘飞'
                                     False: 'None'
-        False: '当前轨控序列已消失-TMK472'
+        False:
+          TMK118 == 6:
+            True: '当前轨控序列正常结束-TMK472'
+            False:
+              TMK118 == 7:
+                True: '当前轨控序列异常结束-TMK472'
+                False: 'None'
     False: 'None'
 ...
 
@@ -69,7 +75,13 @@ FaultTree_TMK472:
                                   TMK471 == 7:
                                     True: '出现轨控序列-飘飞'
                                     False: 'None'
-        False: '当前轨控序列已消失-TMK472'
+        False:
+          TMK118 == 6:
+            True: '当前轨控序列正常结束-TMK472'
+            False:
+              TMK118 == 7:
+                True: '当前轨控序列异常结束-TMK472'
+                False: 'None'
     False: 'None'
 ...
 
@@ -102,7 +114,13 @@ FaultTree_TMK472:
                                   TMK471 == 7:
                                     True: '出现轨控序列-飘飞'
                                     False: 'None'
-        False: '当前轨控序列已消失-TMK472'
+        False:
+          TMK118 == 6:
+            True: '当前轨控序列正常结束-TMK472'
+            False:
+              TMK118 == 7:
+                True: '当前轨控序列异常结束-TMK472'
+                False: 'None'
     False: 'None'
 ...
 
@@ -162,7 +180,13 @@ FaultTree_TMK2012:
                               TMK2302 == 5:
                                 True: '出现轨控序列-TMK2012-推力方向-Z(轨道转移)'
                                 False: 'None'
-        False: '当前轨控序列已消失-TMK2012'
+        False:
+          TMK5185 == 6:
+            True: '当前轨控序列正常结束-TMK2012'
+            False:
+              TMK5185 == 7:
+                True: '当前轨控序列异常结束-TMK2012'
+                False: 'None'
     False: 'None'
 ...
 

@@ -101,6 +101,7 @@ class Influxdb(object):
         query_str = 'select ' + ','.join([x for x in fields]) \
                     + ' from \"' + measurement + '\" ' + filters \
                     + ' order by time desc limit ' + str(limit)
+        # print(query_str)
         result = _client.query(query_str)
         if len(result) == 0:
             return {}
