@@ -103,6 +103,8 @@ spacecraft:
       - TMK2012
       - TMK2013
       - TMK2302
+    apid-0x0674:
+      - TMK5185
   monitor_features:
     apid-None:
       - TMK2012M
