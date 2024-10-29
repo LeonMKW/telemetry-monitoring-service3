@@ -43,6 +43,9 @@ def monitoring_check():
     client_output = influxdb_output.connect(app.config['INFLUXDB_HOST_OUTPUT'],
                                             app.config['INFLUXDB_PORT'])
 
+    gateway_url = app.config['APPLICATION_TASK']
+    gateway_auth = app.config['APPLICATION_AUTHORIZATION']
+
     # load features dict from telemetry_features.yaml
     feature_path = app.config['FEATURE_PATH']
     with open(feature_path, 'r') as f:
@@ -77,8 +80,16 @@ def monitoring_check():
         rule_data = config_data[rule_version]
         # print(values['satelliteCode'], len(rule_data))
         for tree in rule_data:
-            diagnosis_task(rule_data, tree, values, report_data, influxdb_output, client_output, c, load_ts, app,
-                           contact_data)
+            diagnosis_task(data=rule_data,
+                           root=tree,
+                           values=values,
+                           report_values=report_data,
+                           _influxdb=influxdb_output,
+                           _client=client_output,
+                           _redis=c,
+                           app=app,
+                           gateway_url=gateway_url,
+                           gateway_auth=gateway_auth)
 
     time_elapse = datetime.datetime.now() - start
     logger.info('do func take time: {}'.format(time_elapse))

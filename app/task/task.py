@@ -6,7 +6,8 @@ import requests
 import yaml
 import json
 from datetime import datetime as dt
-from datetime import timezone
+from datetime import timezone, datetime, timedelta
+from dateutil import parser
 from app.utils.db import Influxdb, Redis
 from app.utils.feature import feature_filter
 
@@ -14,10 +15,38 @@ import hmac
 import hashlib
 import base64
 import urllib.parse
+import pytz
 from time import time
-from functools import reduce
+from requests import post
 
 logger = logging.getLogger(__name__)
+
+
+def get_gateway_task(app_url, app_auth, start, end, satelliteCodes):
+    print(f"gatewayStart: {start}, End: {end}")
+
+    satIDs = satelliteCodes.split(",")
+
+    # No need to convert start and end to datetime objects; they are already in milliseconds
+    ts1 = int(start)  # Start time in milliseconds
+    ts2 = int(end)  # End time in milliseconds
+
+    headers = {
+        'Authorization': app_auth,
+        'Content-Type': 'application/json'
+    }
+
+    payload = {
+        "startAt": ts1,
+        "endAt": ts2,
+        "spacecraftIds": satIDs,
+        "antennaIds": [],
+        "taskType": ["COMMUNICATION"]
+    }
+
+    response = post(app_url, headers=headers, json=payload)
+
+    return response
 
 
 def load_influxdb_features(_influxdb, client, docs):
@@ -140,24 +169,21 @@ def get_digest(dingtalk_secret):
     return f"&timestamp={timestamp}&sign={sign}"
 
 
-def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secret):
+def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secret, conflict_detected, response_data):
     url = dingtalk_host
     field_keys = dict()
     field_keys['satelliteCode'] = values['satelliteCode']
     start_field_key = report_value['field']
     end_field_key = report_value['end']
 
-    # seperate monitor info
+    # Separate monitor info
     parts = report_value['monitoring_id'].split('-', 1)
     direction = parts[1] if len(parts) > 1 else ''
-    # Add a colon after "推力方向" if the second part is not empty
     if direction:
         direction = direction.replace("推力方向", "推力方向 : ")
 
-    if report_value['monitoring_id'] == '当前轨控序列正常结束-TMK472' or \
-            report_value['monitoring_id'] == '当前轨控序列正常结束-TMK2012' or \
-            report_value['monitoring_id'] == '当前轨控序列已消失-TMK2311' or \
-            report_value['monitoring_id'] == '当前轨控序列已消失-TMK2012':
+    if report_value['monitoring_id'] in ['当前轨控序列正常结束-TMK472', '当前轨控序列正常结束-TMK2012',
+                                         '当前轨控序列已消失-TMK2311', '当前轨控序列已消失-TMK2012']:
         data = {
             "msgtype": "markdown",
             "markdown": {
@@ -166,8 +192,7 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
                         "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
             }
         }
-    elif report_value['monitoring_id'] == '当前轨控序列异常结束-TMK472' or \
-            report_value['monitoring_id'] == '当前轨控序列异常结束-TMK2012':
+    elif report_value['monitoring_id'] in ['当前轨控序列异常结束-TMK472', '当前轨控序列异常结束-TMK2012']:
         data = {
             "msgtype": "markdown",
             "markdown": {
@@ -177,45 +202,74 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             }
         }
     else:
-        start_time = dt.fromtimestamp(values[start_field_key], tz=timezone.utc)
+        start_time = dt.fromtimestamp(values[start_field_key] / 1000, tz=timezone.utc)
         current_time = dt.now(timezone.utc)
         gap_seconds = round((start_time - current_time).total_seconds())
 
-        # Convert the gap in seconds into days, hours, minutes, and seconds
+        # Convert gap seconds into days, hours, minutes, and seconds
         days = gap_seconds // (24 * 3600)
         hours = (gap_seconds % (24 * 3600)) // 3600
         minutes = (gap_seconds % 3600) // 60
         seconds = gap_seconds % 60
-
-        # Construct the gap string
         gap = f"{days} 天 {hours} 时 {minutes} 分 {seconds} 秒"
-        # start end
-        start_time_beijing = dt.fromtimestamp(values[start_field_key])
-        end_time_beijing = dt.fromtimestamp(values[end_field_key])
+
+        start_time_beijing = dt.fromtimestamp(values[start_field_key] / 1000)
+        end_time_beijing = dt.fromtimestamp(values[end_field_key] / 1000)
         time_gap_seconds = round((end_time_beijing - start_time_beijing).total_seconds())
 
         data = {
             "msgtype": "markdown",
             "markdown": {
-                "title": field_keys['satelliteCode'] + "新序列",
+                "title": field_keys['satelliteCode'] + " 新序列",
                 "text": "### " + field_keys['satelliteCode'] + " 出现新的轨控序列" + "\n\n" +
                         "点火区间（北京时间）: " + "\n\n" +
-                        str(dt.fromtimestamp(values[start_field_key])) + " 至 " +
-                        str(dt.fromtimestamp(values[end_field_key])) + "\n\n" +
+                        str(start_time_beijing) + " 至 " +
+                        str(end_time_beijing) + "\n\n" +
                         str(direction) + "\n\n" +
                         "控制时长(s) : " + str(time_gap_seconds) + "\n\n" +
                         "距离点火倒计时: " + str(gap) + "\n\n" +
-                        "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
+                        "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" +
+                        "请关注"
             }
         }
 
-    # print(report_value)
-    # json_body = json.dumps(data, ensure_ascii=False).encode('utf-8')
+        # Add the conflict details if a conflict with communication tasks was detected
+        if conflict_detected and response_data:
+            conflict_message = "\n\n**发现与通信任务冲突:**\n"
+            beam_number_map = {
+                "0": "波束 1", "1": "波束 2", "2": "波束 3", "3": "波束 4", "4": "波束 5",
+                "5": "波束 6", "6": "波束 7", "7": "波束 8", "8": "波束 9", "9": "波束 10",
+                "10": "波束 11", "11": "波束 12", "12": "波束 13", "13": "波束 14", "14": "波束 15",
+                "15": "波束 16"
+            }
+            flight_attitude_map = {
+                1: "平飞",
+                2: "凝视"
+            }
+
+            for task in response_data:
+                start_at_beijing = dt.fromtimestamp(task['startAt'] / 1000)
+                end_at_beijing = dt.fromtimestamp(task['endAt'] / 1000)
+                antenna_name = task['antenna']['name']
+                beam_number = beam_number_map.get(task['communicationParam']['beamNumber'], "未知波束")
+                flight_attitude = flight_attitude_map.get(task['communicationParam']['flightAttitude'], "未知飞行模式")
+
+                conflict_message += (
+                    f"开始时间: {start_at_beijing}" + "\n\n" +
+                    f"结束时间: {end_at_beijing}" + "\n\n" +
+                    f"执行信关站: {antenna_name}" + "\n\n" +
+                    f"波束: {beam_number}" + "\n\n" +
+                    f"飞行模式: {flight_attitude}"
+                )
+
+            # Append the conflict message to the main message
+            data["markdown"]["text"] += conflict_message
+
     try:
         resp = requests.post(url + get_digest(dingtalk_secret), json=data, timeout=30)
-        logger.info("start sending to Dingtalk: '{}'".format(report_value['monitoring_id']))
+        logger.info(f"start sending to Dingtalk: '{report_value['monitoring_id']}'")
     except BaseException as e:
-        logger.error("failed sending to Dingtalk: '{}', '{}'".format(report_value['monitoring_id'], e))
+        logger.error(f"failed sending to Dingtalk: '{report_value['monitoring_id']}', '{e}'")
         resp = e
     return resp
 
