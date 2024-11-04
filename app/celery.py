@@ -65,9 +65,19 @@ def diagnosis_task(data, root, values, report_values, _influxdb, _client, _redis
     start_time = int(values[report_value['field']])  # Already in milliseconds
     end_time = int(values[end_field_key])  # Already in milliseconds
 
-    # Modify the start and end times by subtracting 1 hour and adding 10 minutes, respectively
-    start_time_adjusted = start_time - 3600 * 1000  # Subtract 1 hour (3600 seconds) in milliseconds
-    end_time_adjusted = end_time + 10 * 60 * 1000  # Add 10 minutes (600 seconds) in milliseconds
+    # Adjust start_time and end_time based on satelliteCode
+    satellite_code = values['satelliteCode']
+
+    if satellite_code == "GS-2":
+        start_time_adjusted = start_time - (2 * 3600 * 1000 + 10 * 60 * 1000)  # Subtract 2 hours and 10 minutes
+        end_time_adjusted = end_time + (15 * 60 * 1000)  # Add 15 minutes
+    elif satellite_code in {"GS-2AP01", "GS-2AP02", "GS-2AP03", "GS-2BP01"}:
+        start_time_adjusted = start_time - (30 * 60 * 1000)  # Subtract 30 minutes
+        end_time_adjusted = end_time + (1 * 60 * 1000)  # Add 1 minute
+    else:
+        # Default case for other satellite codes (same as original logic)
+        start_time_adjusted = start_time - (3600 * 1000)  # Subtract 1 hour
+        end_time_adjusted = end_time + (10 * 60 * 1000)  # Add 10 minutes
 
     # Map satelliteCode to spacecraftID
     satellite_to_spacecraft_id = {
@@ -82,9 +92,9 @@ def diagnosis_task(data, root, values, report_values, _influxdb, _client, _redis
         "AS03": "13",
         "GS-NY01": "14"
     }
-    spacecraft_id = satellite_to_spacecraft_id.get(values['satelliteCode'])
+    spacecraft_id = satellite_to_spacecraft_id.get(satellite_code)
     if not spacecraft_id:
-        logger.error(f"Unknown satelliteCode: {values['satelliteCode']}")
+        logger.error(f"Unknown satelliteCode: {satellite_code}")
         return
 
     # Get communication tasks and check for conflicts using the adjusted start and end times
@@ -104,4 +114,3 @@ def diagnosis_task(data, root, values, report_values, _influxdb, _client, _redis
     write_alerts_to_influxdb(_influxdb, _client, report_value, values)
     output_alerts_to_Dingtalk(report_value, values, app.config['DINGTALK_HOST'], app.config['DINGTALK_SECRET'],
                               conflict_detected, response_data)
-
