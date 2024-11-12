@@ -169,14 +169,14 @@ def get_digest(dingtalk_secret):
     return f"&timestamp={timestamp}&sign={sign}"
 
 
-def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secret, conflict_detected, response_data):
+def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secret, conflict_detected, response_data,
+                              extra_message=""):
     url = dingtalk_host
     field_keys = dict()
     field_keys['satelliteCode'] = values['satelliteCode']
     start_field_key = report_value['field']
     end_field_key = report_value['end']
 
-    # Separate monitor info
     parts = report_value['monitoring_id'].split('-', 1)
     direction = parts[1] if len(parts) > 1 else ''
     if direction:
@@ -206,7 +206,6 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
         current_time = dt.now(timezone.utc)
         gap_seconds = round((start_time - current_time).total_seconds())
 
-        # Convert gap seconds into days, hours, minutes, and seconds
         days = gap_seconds // (24 * 3600)
         hours = (gap_seconds % (24 * 3600)) // 3600
         minutes = (gap_seconds % 3600) // 60
@@ -233,7 +232,6 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             }
         }
 
-        # Add the conflict details if a conflict with communication tasks was detected
         if conflict_detected and response_data:
             conflict_message = "\n\n**发现与通信任务冲突:**\n"
             beam_number_map = {
@@ -249,7 +247,6 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
 
             for task in response_data:
                 start_at_beijing = dt.fromtimestamp(task['startAt'] / 1000)
-                print(start_at_beijing)
                 end_at_beijing = dt.fromtimestamp(task['endAt'] / 1000)
                 antenna_name = task['antenna']['name']
                 beam_number = beam_number_map.get(task['communicationParam']['beamNumber'], "未知波束")
@@ -266,6 +263,10 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             # Append the conflict message to the main message
             data["markdown"]["text"] += conflict_message
 
+        # Append the extra sensing conflict message if provided
+        if extra_message:
+            data["markdown"]["text"] += f"\n\n**{extra_message}**"
+
     try:
         resp = requests.post(url + get_digest(dingtalk_secret), json=data, timeout=30)
         logger.info(f"start sending to Dingtalk: '{report_value['monitoring_id']}'")
@@ -273,6 +274,7 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
         logger.error(f"failed sending to Dingtalk: '{report_value['monitoring_id']}', '{e}'")
         resp = e
     return resp
+
 
 
 def check_key_interval(_key, _redis, _expire):

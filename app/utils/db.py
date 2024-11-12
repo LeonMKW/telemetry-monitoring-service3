@@ -98,9 +98,13 @@ class Influxdb(object):
         return client
 
     def get_last(self, _client, measurement, fields, filters=None, limit=3):
-        query_str = 'select ' + ','.join([x for x in fields]) \
-                    + ' from \"' + measurement + '\" ' + filters \
-                    + ' order by time desc limit ' + str(limit)
+        # Set filters to an empty string if None
+        filters = filters or ""
+        query_str = (
+                'select ' + ','.join([x for x in fields]) +
+                ' from \"' + measurement + '\" ' + filters +
+                ' order by time desc limit ' + str(limit)
+        )
         # print(query_str)
         result = _client.query(query_str)
         if len(result) == 0:

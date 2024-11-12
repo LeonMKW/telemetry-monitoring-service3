@@ -34,12 +34,16 @@ def monitoring_check():
     start = datetime.datetime.now()
 
     # 加载特征值
+    #measure
     influxdb_input = Influxdb(app.config['INFLUXDB_USER'], app.config['INFLUXDB_PASSWD'],
                               app.config['INFLUXDB_DB_INPUT'])
+    #measurecli
     client_input = influxdb_input.connect(app.config['INFLUXDB_HOST'],
                                           app.config['INFLUXDB_PORT'])
+    #chronograf
     influxdb_output = Influxdb(app.config['INFLUXDB_USER'], app.config['INFLUXDB_PASSWD'],
                                app.config['INFLUXDB_DB_OUTPUT'])
+    ##chronografcli
     client_output = influxdb_output.connect(app.config['INFLUXDB_HOST_OUTPUT'],
                                             app.config['INFLUXDB_PORT'])
 
@@ -78,14 +82,15 @@ def monitoring_check():
         load_ts = satellite_item[1]
         rule_version = values['rule_version']
         rule_data = config_data[rule_version]
-        # print(values['satelliteCode'], len(rule_data))
         for tree in rule_data:
             diagnosis_task(data=rule_data,
                            root=tree,
                            values=values,
                            report_values=report_data,
-                           _influxdb=influxdb_output,
-                           _client=client_output,
+                           _influxdb_output=influxdb_output,
+                           _client_output=client_output,
+                           _influxdb_input=influxdb_input,
+                           _client_input=client_input,
                            _redis=c,
                            app=app,
                            gateway_url=gateway_url,
