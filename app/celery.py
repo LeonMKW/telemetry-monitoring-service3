@@ -62,8 +62,8 @@ def diagnosis_task(data, root, values, report_values, _influxdb, _client, _redis
         return
 
     # Directly use the original timestamp values in milliseconds, removing the fractional part
-    start_time = int(values[report_value['field']])  # Already in milliseconds
-    end_time = int(values[end_field_key])  # Already in milliseconds
+    start_time = int(values[report_value['field']] * 1000)  # Already in milliseconds
+    end_time = int(values[end_field_key] * 1000)  # Already in milliseconds
 
     # Adjust start_time and end_time based on satelliteCode
     satellite_code = values['satelliteCode']

@@ -202,7 +202,7 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             }
         }
     else:
-        start_time = dt.fromtimestamp(values[start_field_key] / 1000, tz=timezone.utc)
+        start_time = dt.fromtimestamp(values[start_field_key], tz=timezone.utc)
         current_time = dt.now(timezone.utc)
         gap_seconds = round((start_time - current_time).total_seconds())
 
@@ -213,8 +213,8 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
         seconds = gap_seconds % 60
         gap = f"{days} 天 {hours} 时 {minutes} 分 {seconds} 秒"
 
-        start_time_beijing = dt.fromtimestamp(values[start_field_key] / 1000)
-        end_time_beijing = dt.fromtimestamp(values[end_field_key] / 1000)
+        start_time_beijing = dt.fromtimestamp(values[start_field_key])
+        end_time_beijing = dt.fromtimestamp(values[end_field_key])
         time_gap_seconds = round((end_time_beijing - start_time_beijing).total_seconds())
 
         data = {
@@ -249,6 +249,7 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
 
             for task in response_data:
                 start_at_beijing = dt.fromtimestamp(task['startAt'] / 1000)
+                print(start_at_beijing)
                 end_at_beijing = dt.fromtimestamp(task['endAt'] / 1000)
                 antenna_name = task['antenna']['name']
                 beam_number = beam_number_map.get(task['communicationParam']['beamNumber'], "未知波束")
