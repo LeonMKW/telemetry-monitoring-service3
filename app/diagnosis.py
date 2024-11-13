@@ -5,20 +5,13 @@ import json
 
 import app
 import requests
-from celery import Celery
 from flask import current_app
-from app.task.telephone import telephone_call_get, telephone_call_post
 from app.task.task import traversal, write_alerts_to_influxdb, output_alerts_to_Dingtalk, check_key_interval, \
     get_gateway_task
 
-from datetime import datetime as dt
-from datetime import timezone, datetime, timedelta
-
-celery_app = Celery(__name__)
 logger = logging.getLogger(__name__)
 
 
-@celery_app.task
 def flask_app_context():
     """
     celery使用Flask上下文
@@ -28,7 +21,6 @@ def flask_app_context():
         return str(current_app.config)
 
 
-@celery_app.task(name="tasks.exec_tree")
 def diagnosis_task(data, root, values, report_values, _influxdb_output, _client_output,
                    _influxdb_input, _client_input, _redis, app, gateway_url, gateway_auth):
     if root == 'version':
@@ -104,8 +96,12 @@ def diagnosis_task(data, root, values, report_values, _influxdb_output, _client_
     # Fetch latest telemetry data
     fields_primary = ["TMK2008", "TMK2036", "TMK2038"]
     fields_secondary = ["TMK2009", "TMK2037", "TMK2039"]
-    last_values_primary = _influxdb_input.get_last(_client_input, "tm_all_ASvast01" if satellite_code == "AS02" else "tm_all_ASinfra01", fields_primary)
-    last_values_secondary = _influxdb_input.get_last(_client_input, "tm_all_ASvast01" if satellite_code == "AS02" else "tm_all_ASinfra01", fields_secondary)
+    last_values_primary = _influxdb_input.get_last(_client_input,
+                                                   "tm_all_ASvast01" if satellite_code == "AS02" else "tm_all_ASinfra01",
+                                                   fields_primary)
+    last_values_secondary = _influxdb_input.get_last(_client_input,
+                                                     "tm_all_ASvast01" if satellite_code == "AS02" else "tm_all_ASinfra01",
+                                                     fields_secondary)
 
     # Check for conflict conditions
     conflict_message = ""

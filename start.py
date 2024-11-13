@@ -7,18 +7,20 @@ from os import environ
 
 from app.utils.db import Influxdb, Redis
 
-from app.celery import diagnosis_task
+from app.diagnosis import diagnosis_task
 from app.task.task import load_influxdb_features
 from app.factory import create_app
 from data.gen_data import get_report_values, get_contact_numbers
+from app.task.task import send_dingtalk_notification
 
 import os
 import datetime
 import yaml
 import ruamel.yaml as ruayaml
-from pathlib import Path
+import json
+import logging
+import requests
 from apscheduler.schedulers.blocking import BlockingScheduler
-from app.task.telephone import telephone_call_get, telephone_call_post
 
 PYTHON_ENV = os.environ.get('PYTHON_ENV')
 if PYTHON_ENV is None:
@@ -26,6 +28,9 @@ if PYTHON_ENV is None:
     sys.exit()
 app = create_app(config_name=PYTHON_ENV.upper())
 app.app_context().push()
+# Configure logging (you can modify the level to INFO, DEBUG, etc., depending on your needs)
+logging.basicConfig(level=logging.INFO,
+                    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 
@@ -34,16 +39,16 @@ def monitoring_check():
     start = datetime.datetime.now()
 
     # 加载特征值
-    #measure
+    # measure
     influxdb_input = Influxdb(app.config['INFLUXDB_USER'], app.config['INFLUXDB_PASSWD'],
                               app.config['INFLUXDB_DB_INPUT'])
-    #measurecli
+    # measurecli
     client_input = influxdb_input.connect(app.config['INFLUXDB_HOST'],
                                           app.config['INFLUXDB_PORT'])
-    #chronograf
+    # chronograf
     influxdb_output = Influxdb(app.config['INFLUXDB_USER'], app.config['INFLUXDB_PASSWD'],
                                app.config['INFLUXDB_DB_OUTPUT'])
-    ##chronografcli
+    # chronografcli
     client_output = influxdb_output.connect(app.config['INFLUXDB_HOST_OUTPUT'],
                                             app.config['INFLUXDB_PORT'])
 
@@ -100,9 +105,129 @@ def monitoring_check():
     logger.info('do func take time: {}'.format(time_elapse))
 
 
+def g2t_job():
+    start_time = datetime.datetime.now()  # Record start time
+    logger.info("g2t_job started")  # Add this log line to see if the job is being triggered
+
+    try:
+        # Get current time (start time in seconds)
+        start_at = int(datetime.datetime.now().timestamp())
+        end_at = start_at + 172800  # 2 hours later (in seconds)
+
+        logger.info(f"Start time: {start_at}, End time: {end_at}")
+
+        # Define payload
+        payload = {
+            "startAt": start_at * 1000,  # Convert to milliseconds
+            "endAt": end_at * 1000,  # Convert to milliseconds
+            "spacecraftIds": ["1", "2", "3", "4", "5", "6", "7", "14"],
+            "antennaIds": [],
+            "taskType": ["COMMUNICATION"]
+        }
+
+        # Send POST request to gateway
+        gateway_url = app.config['APPLICATION_TASK']
+        gateway_auth = app.config['APPLICATION_AUTHORIZATION']
+        headers = {'Authorization': gateway_auth, 'Content-Type': 'application/json'}
+
+        response = requests.post(gateway_url, data=json.dumps(payload), headers=headers)
+
+        if response.status_code not in [200, 201]:
+            logger.error(f"Failed to fetch gateway tasks: {response.text}")
+            return
+
+        logger.info(f"Gateway response: {response.text}")
+        gateway_tasks = response.json()
+
+        # Set up Redis client
+        r = Redis(app.config['REDIS_HOST'], app.config['REDIS_PORT'])
+        c = r.connect()
+
+        # Define spacecraft ID to measurement and satellite code mapping
+        spacecraft_mapping = {
+            "2": ("tm_all_v02", "GS-2"),
+            "3": ("tm_all_GS2ABP", "GS-2AP01"),
+            "4": ("tm_all_GS2ABP", "GS-2AP02"),
+            "5": ("tm_all_GS2ABP", "GS-2AP03"),
+            "6": ("tm_all_GS2ABP", "GS-2BP01"),
+            "7": ("tm_all_GS2CP", "GS-2BP02")
+        }
+
+        # Process each gateway task
+        for task in gateway_tasks.get('data', []):
+            spacecraft_id = task['spacecraft']['id']  # spacecraftId based on your response structure
+            start_time_gateway = task['startAt']
+            end_time_gateway = task['endAt']
+            start_time_adj = int((start_time_gateway / 1000) - 1800)  # Adjust start time by -30 minutes
+            end_time_adj = int((end_time_gateway / 1000) + 900)  # Adjust end time by +15 minutes
+
+            # Get measurement and satellite code based on spacecraft_id
+            if spacecraft_id in spacecraft_mapping:
+                measurement, satellite_code = spacecraft_mapping[spacecraft_id]
+            else:
+                logger.warning(f"Unsupported spacecraft_id {spacecraft_id}, skipping task.")
+                continue  # Skip unsupported spacecraft
+
+            # Fetch the correct InfluxDB measurements based on spacecraftId
+            logger.info(
+                f"Processing task for spacecraft {spacecraft_id} ({satellite_code}) with measurement {measurement}")
+
+            # Query InfluxDB for TMK472
+            influxdb_input = Influxdb(app.config['INFLUXDB_USER'], app.config['INFLUXDB_PASSWD'],
+                                      app.config['INFLUXDB_DB_INPUT'])
+            client_input = influxdb_input.connect(app.config['INFLUXDB_HOST'], app.config['INFLUXDB_PORT'])
+
+            query = f"SELECT TMK472 FROM {measurement} WHERE _satelliteCode = '{satellite_code}' " \
+                    f"AND TMK472 >= {start_time_adj} AND TMK472 <= {end_time_adj} ORDER BY time DESC LIMIT 1"
+            logger.info(f"InfluxDB query: {query}")
+            result = client_input.query(query)
+
+            if result:
+                for point in result.get_points():
+                    tmk472 = point.get('TMK472')
+
+                    if tmk472:
+                        # Compare time with gateway task
+                        if abs(tmk472 - start_time_gateway / 1000) < 60 * 60:  # 6  0 minutes
+                            # Check Redis to avoid duplicate notifications
+                            record_key = f"{spacecraft_id}_{satellite_code}_{start_time_gateway}_{end_time_gateway}"
+                            if not c.exists(record_key):
+                                # Send DingTalk notification about conflict
+                                send_dingtalk_notification(spacecraft_id, satellite_code,
+                                                           app.config['DINGTALK_HOST'],
+                                                           app.config['DINGTALK_SECRET'],
+                                                           start_time_gateway, end_time_gateway)
+
+                                # Write record to Redis to avoid future duplicates
+                                c.set(record_key, '1', ex=86400)  # Store for 1 day
+                                logger.info(f"航天器 {spacecraft_id}通信与轨控任务冲突,请关注.")
+                            else:
+                                logger.info(f"Conflict for spacecraft {spacecraft_id} already notified.")
+                    else:
+                        logger.warning(f"No TMK472 data found for {satellite_code} at {start_time_gateway}")
+            else:
+                logger.warning(f"No InfluxDB data found for {satellite_code} at {start_time_gateway}")
+    except Exception as e:
+        logger.error(f"Error in g2t_job: {e}")
+
+    end_time = datetime.datetime.now()  # Record end time
+    # execution_time = end_time - start_time  # Calculate execution time
+    # logger.info(f"g2t_job execution took {execution_time:.4f} seconds")  # Log the execution time
+    logger.info(f"g2t_job execution completed")  # Completion log
+
+
 def start_service():
     scheduler = BlockingScheduler()
+
+    # Add the jobs
     scheduler.add_job(monitoring_check, 'interval', seconds=15, max_instances=10, id='test_job1')
+    logger.info("Scheduled 'monitoring_check' job.")
+
+    scheduler.add_job(g2t_job, 'interval', seconds=15, max_instances=10, id='g2t_job')
+    logger.info("Scheduled 'g2t_job' job.")
+
+    # Start the scheduler
+    logger.info("Starting scheduler...")
     scheduler.start()
 
 
@@ -114,5 +239,3 @@ def hello_world():
 if __name__ == "__main__":
     port = int(environ.get("PORT", 7878))
     app.run(host='0.0.0.0', port=port, debug=True)
-
-# telephone_call_post('http://172.16.10.51:6002/api/orbit/alert/emergency')

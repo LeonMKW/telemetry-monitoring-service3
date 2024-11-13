@@ -7,8 +7,8 @@ import atexit
 import logging.config
 from flask_cors import CORS
 from flask import Flask, Blueprint
-from app.celery import celery_app
-from app.utils.core import JSONEncoder, scheduler
+# from app.diagnosis import celery_app
+from app.utils.core import scheduler
 from pathlib import Path
 
 
@@ -24,13 +24,13 @@ def create_app(config_name, config_path=None):
     conf = read_yaml(config_name, config_path)
     app.config.update(conf)
 
-    # 更新Celery配置信息
-    celery_conf = "redis://{}:{}/{}".format(
-        app.config['REDIS_HOST'],
-        app.config['REDIS_PORT'],
-        app.config['REDIS_DB'])
-    celery_app.conf.update({"broker_url": celery_conf,
-                            "result_backend": celery_conf})
+    # # 更新Celery配置信息
+    # celery_conf = "redis://{}:{}/{}".format(
+    #     app.config['REDIS_HOST'],
+    #     app.config['REDIS_PORT'],
+    #     app.config['REDIS_DB'])
+    # celery_app.conf.update({"broker_url": celery_conf,
+    #                         "result_backend": celery_conf})
 
     # 启动定时任务
     if app.config.get("SCHEDULER_OPEN"):

@@ -276,6 +276,43 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     return resp
 
 
+def send_dingtalk_notification(spacecraft_id, satellite_code, dingtalk_host,dingtalk_secret, start_time, end_time):
+    """ Send a notification to DingTalk about the conflict """
+
+    # Fetching DingTalk URL and Secret from the app configuration
+    dingtalk_host = dingtalk_host
+    dingtalk_secret = dingtalk_secret
+
+    # Prepare the message content
+    message = f"Conflict detected for spacecraft {spacecraft_id} ({satellite_code})\n" \
+              f"Start Time: {start_time}\nEnd Time: {end_time}"
+
+    # Prepare payload for DingTalk API request
+    payload = {
+        "msgtype": "text",
+        "text": {
+            "content": message
+        }
+    }
+
+    # Generate the signature for the request
+    signature = get_digest(dingtalk_secret)
+
+    # Send the request to DingTalk
+    headers = {'Content-Type': 'application/json'}
+    try:
+        response = requests.post(f"{dingtalk_host}{signature}", data=json.dumps(payload), headers=headers)
+
+        # Check the response status
+        if response.status_code == 200:
+            logger.info(f"Successfully sent DingTalk notification for spacecraft {spacecraft_id}")
+        else:
+            logger.error(f"Failed to send DingTalk notification for spacecraft {spacecraft_id}. " +
+                         f"Response code: {response.status_code}, Response text: {response.text}")
+
+    except requests.exceptions.RequestException as e:
+        logger.error(f"Error sending DingTalk notification for spacecraft {spacecraft_id}: {e}")
+
 
 def check_key_interval(_key, _redis, _expire):
     if _redis.exists(_key):
