@@ -9,7 +9,7 @@ function restart {
 }
 
 function start {
-  pip install -r requirements.txt -i pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+  pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
   python start.py
 }
 
