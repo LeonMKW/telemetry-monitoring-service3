@@ -63,7 +63,7 @@ def monitoring_check():
     if len(value_list) == 0:
         return
     # 加载报警信息
-    r = Redis(app.config['REDIS_HOST'], app.config['REDIS_PORT'])
+    r = Redis(app.config['REDIS_HOST'], app.config['REDIS_PORT'], app.config['REDIS_DB'])
     c = r.connect()
     report_data = get_report_values(app.config['REPORT_VALUES_PATH'])
     contact_data = get_contact_numbers(app.config['DINGTALK_CONTACTS'])
@@ -190,31 +190,34 @@ def g2t_job():
                     tmk473 = point.get('TMK473')
 
                     # Check if either TMK472 or TMK473 has a conflict
-                    if tmk472 or tmk473:
-                        if tmk472:
-                            logger.info(f"Found TMK472 data: {tmk472}")
-                        if tmk473:
-                            logger.info(f"Found TMK473 data: {tmk473}")
+                    conflict_detected = False
+                    if tmk472:
+                        logger.info(f"Found TMK472 data: {tmk472}")
+                        if abs(tmk472 - start_time_gateway / 1000) < 30 * 60:  # 30 minutes conflict
+                            conflict_detected = True
+                    if tmk473:
+                        logger.info(f"Found TMK473 data: {tmk473}")
+                        if abs(tmk473 - start_time_gateway / 1000) < 30 * 60:  # 30 minutes conflict
+                            conflict_detected = True
 
-                        # Compare times with gateway task
-                        tmk_time = tmk472 if tmk472 else tmk473
-                        if abs(tmk_time - start_time_gateway / 1000) < 30 * 60:  # 30 minutes conflict
-                            # Check Redis to avoid duplicate notifications
-                            record_key = f"{spacecraft_id}_{satellite_code}_{start_time_gateway}_{end_time_gateway}"
-                            if not c.exists(record_key):
-                                # Send DingTalk notification about conflict
-                                send_dingtalk_notification(spacecraft_id, satellite_code,
-                                                           app.config['DINGTALK_HOST'],
-                                                           app.config['DINGTALK_SECRET'],
-                                                           start_time_gateway, end_time_gateway)
+                    # If conflict is detected, handle the notification
+                    if conflict_detected:
+                        # Check Redis to avoid duplicate notifications
+                        record_key = f"{spacecraft_id}_{satellite_code}_{start_time_gateway}_{end_time_gateway}"
+                        if not c.exists(record_key):
+                            # Send DingTalk notification about conflict
+                            send_dingtalk_notification(spacecraft_id, satellite_code,
+                                                       app.config['DINGTALK_HOST'],
+                                                       app.config['DINGTALK_SECRET'],
+                                                       start_time_gateway, end_time_gateway)
 
-                                # Write record to Redis to avoid future duplicates
-                                c.set(record_key, '1', ex=86400)  # Store for 1 day
-                                logger.info(f"航天器 {spacecraft_id}通信与轨控任务冲突,请关注.")
-                            else:
-                                logger.info(f"Conflict for spacecraft {spacecraft_id} already notified.")
+                            # Write record to Redis to avoid future duplicates
+                            c.set(record_key, '1', ex=86400)  # Store for 1 day
+                            logger.info(f"航天器 {spacecraft_id}通信与轨控任务冲突,请关注.")
+                        else:
+                            logger.info(f"Conflict for spacecraft {spacecraft_id} already notified.")
                     else:
-                        logger.warning(f"No TMK472/TMK473 data found for {satellite_code} at {start_time_gateway}")
+                        logger.warning(f"No conflict found for {satellite_code} at {start_time_gateway}")
             else:
                 logger.warning(f"No InfluxDB data found for {satellite_code} at {start_time_gateway}")
     except Exception as e:

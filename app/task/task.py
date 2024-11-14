@@ -284,8 +284,8 @@ def send_dingtalk_notification(spacecraft_id, satellite_code, dingtalk_host,ding
     dingtalk_secret = dingtalk_secret
 
     # Prepare the message content
-    message = f"Conflict detected for spacecraft {spacecraft_id} ({satellite_code})\n" \
-              f"Start Time: {start_time}\nEnd Time: {end_time}"
+    message = f"航天器 {spacecraft_id} ({satellite_code})新申请通信任务与轨控任务冲突\n" \
+              f"开始时间: {start_time}\n结束时间: {end_time}"
 
     # Prepare payload for DingTalk API request
     payload = {

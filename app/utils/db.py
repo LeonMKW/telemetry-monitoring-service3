@@ -9,12 +9,21 @@ class Redis(object):
     """
     redis数据库操作
     """
-    def __init__(self, _host, _port):
+
+    def __init__(self, _host, _port, _db=1):  # Default to DB0 if no db is provided
         self._host = _host
         self._port = _port
+        self._db = _db  # Store the database to connect to
 
     def connect(self):
-        r = redis.StrictRedis(self._host, self._port, decode_responses=True, charset='utf-8')
+        # Connect to the specified Redis DB
+        r = redis.StrictRedis(
+            host=self._host,
+            port=self._port,
+            db=self._db,  # Use the specified database
+            decode_responses=True,
+            charset='utf-8'
+        )
         return r
 
     def write(self, r, key, value, expire=None):
@@ -88,6 +97,7 @@ class Influxdb(object):
     """
     influxdb数据库操作
     """
+
     def __init__(self, _user, _pwd, _dbname):
         self._user = _user
         self._pwd = _pwd
