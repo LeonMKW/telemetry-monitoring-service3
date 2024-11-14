@@ -172,23 +172,33 @@ def g2t_job():
             logger.info(
                 f"Processing task for spacecraft {spacecraft_id} ({satellite_code}) with measurement {measurement}")
 
-            # Query InfluxDB for TMK472
+            # Query InfluxDB for TMK472 and TMK473
             influxdb_input = Influxdb(app.config['INFLUXDB_USER'], app.config['INFLUXDB_PASSWD'],
                                       app.config['INFLUXDB_DB_INPUT'])
             client_input = influxdb_input.connect(app.config['INFLUXDB_HOST'], app.config['INFLUXDB_PORT'])
 
-            query = f"SELECT TMK472 FROM {measurement} WHERE _satelliteCode = '{satellite_code}' " \
-                    f"AND TMK472 >= {start_time_adj} AND TMK472 <= {end_time_adj} ORDER BY time DESC LIMIT 1"
+            query = f"SELECT TMK472, TMK473 FROM {measurement} WHERE _satelliteCode = '{satellite_code}' " \
+                    f"AND (TMK472 >= {start_time_adj} AND TMK472 <= {end_time_adj}) " \
+                    f"OR (TMK473 >= {start_time_adj} AND TMK473 <= {end_time_adj}) " \
+                    f"ORDER BY time DESC LIMIT 1"
             logger.info(f"InfluxDB query: {query}")
             result = client_input.query(query)
 
             if result:
                 for point in result.get_points():
                     tmk472 = point.get('TMK472')
+                    tmk473 = point.get('TMK473')
 
-                    if tmk472:
-                        # Compare time with gateway task
-                        if abs(tmk472 - start_time_gateway / 1000) < 60 * 60:  # 6  0 minutes
+                    # Check if either TMK472 or TMK473 has a conflict
+                    if tmk472 or tmk473:
+                        if tmk472:
+                            logger.info(f"Found TMK472 data: {tmk472}")
+                        if tmk473:
+                            logger.info(f"Found TMK473 data: {tmk473}")
+
+                        # Compare times with gateway task
+                        tmk_time = tmk472 if tmk472 else tmk473
+                        if abs(tmk_time - start_time_gateway / 1000) < 30 * 60:  # 30 minutes conflict
                             # Check Redis to avoid duplicate notifications
                             record_key = f"{spacecraft_id}_{satellite_code}_{start_time_gateway}_{end_time_gateway}"
                             if not c.exists(record_key):
@@ -204,7 +214,7 @@ def g2t_job():
                             else:
                                 logger.info(f"Conflict for spacecraft {spacecraft_id} already notified.")
                     else:
-                        logger.warning(f"No TMK472 data found for {satellite_code} at {start_time_gateway}")
+                        logger.warning(f"No TMK472/TMK473 data found for {satellite_code} at {start_time_gateway}")
             else:
                 logger.warning(f"No InfluxDB data found for {satellite_code} at {start_time_gateway}")
     except Exception as e:
