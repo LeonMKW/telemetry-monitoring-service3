@@ -253,11 +253,11 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
                 flight_attitude = flight_attitude_map.get(task['communicationParam']['flightAttitude'], "未知飞行模式")
 
                 conflict_message += (
-                    f"开始时间: {start_at_beijing}" + "\n\n" +
-                    f"结束时间: {end_at_beijing}" + "\n\n" +
-                    f"执行信关站: {antenna_name}" + "\n\n" +
-                    f"波束: {beam_number}" + "\n\n" +
-                    f"飞行模式: {flight_attitude}"
+                        f"开始时间: {start_at_beijing}" + "\n\n" +
+                        f"结束时间: {end_at_beijing}" + "\n\n" +
+                        f"执行信关站: {antenna_name}" + "\n\n" +
+                        f"波束: {beam_number}" + "\n\n" +
+                        f"飞行模式: {flight_attitude}"
                 )
 
             # Append the conflict message to the main message
@@ -276,16 +276,21 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     return resp
 
 
-def send_dingtalk_notification(spacecraft_id, satellite_code, dingtalk_host,dingtalk_secret, start_time, end_time):
+def send_dingtalk_notification(spacecraft_id, satellite_code, dingtalk_host, dingtalk_secret, start_time, end_time):
     """ Send a notification to DingTalk about the conflict """
 
     # Fetching DingTalk URL and Secret from the app configuration
     dingtalk_host = dingtalk_host
     dingtalk_secret = dingtalk_secret
+    beijing_tz = pytz.timezone('Asia/Shanghai')
+    utc_start_dt = datetime.utcfromtimestamp(start_time / 1000)
+    start_beijing_dt = utc_start_dt.replace(tzinfo=pytz.utc).astimezone(beijing_tz)
+    utc_end_dt = datetime.utcfromtimestamp(end_time / 1000)
+    end_beijing_dt = utc_end_dt.replace(tzinfo=pytz.utc).astimezone(beijing_tz)
 
     # Prepare the message content
-    message = f"航天器 {spacecraft_id} ({satellite_code})新申请通信任务与轨控任务冲突\n" \
-              f"开始时间: {start_time}\n结束时间: {end_time}"
+    message = f"监测到航天器 {satellite_code} 新申请通信任务与轨控任务冲突\n" \
+              f"通信任务开始时间: {start_beijing_dt}\n通信任务结束时间: {end_beijing_dt}\n请关注"
 
     # Prepare payload for DingTalk API request
     payload = {
