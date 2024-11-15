@@ -112,15 +112,15 @@ def g2t_job():
     try:
         # Get current time (start time in seconds)
         start_at = int(datetime.datetime.now().timestamp())
-        end_at = start_at + 172800  # 2 hours later (in seconds)
+        end_at = start_at + 86400  # 2 hours later (in seconds)
 
-        logger.info(f"Start time: {start_at}, End time: {end_at}")
+        # logger.info(f"Start time: {start_at}, End time: {end_at}")
 
         # Define payload
         payload = {
             "startAt": start_at * 1000,  # Convert to milliseconds
             "endAt": end_at * 1000,  # Convert to milliseconds
-            "spacecraftIds": ["1", "2", "3", "4", "5", "6", "7", "14"],
+            "spacecraftIds": ["2", "3", "4", "5", "6", "7"],
             "antennaIds": [],
             "taskType": ["COMMUNICATION"]
         }
@@ -136,7 +136,7 @@ def g2t_job():
             logger.error(f"Failed to fetch gateway tasks: {response.text}")
             return
 
-        logger.info(f"Gateway response: {response.text}")
+        # logger.info(f"Gateway response: {response.text}")
         gateway_tasks = response.json()
 
         # Set up Redis client
@@ -150,7 +150,7 @@ def g2t_job():
             "4": ("tm_all_GS2ABP", "GS-2AP02"),
             "5": ("tm_all_GS2ABP", "GS-2AP03"),
             "6": ("tm_all_GS2ABP", "GS-2BP01"),
-            "7": ("tm_all_GS2CP", "GS-2BP02")
+            "7": ("tm_all_GS2CP", "GS-2BP02"),
         }
 
         # Process each gateway task
@@ -177,11 +177,14 @@ def g2t_job():
                                       app.config['INFLUXDB_DB_INPUT'])
             client_input = influxdb_input.connect(app.config['INFLUXDB_HOST'], app.config['INFLUXDB_PORT'])
 
-            query = f"SELECT TMK472, TMK473 FROM {measurement} WHERE _satelliteCode = '{satellite_code}' " \
-                    f"AND (TMK472 >= {start_time_adj} AND TMK472 <= {end_time_adj}) " \
-                    f"OR (TMK473 >= {start_time_adj} AND TMK473 <= {end_time_adj}) " \
+            query = f"SELECT TMK472, TMK473, _satelliteCode FROM {measurement} " \
+                    f"WHERE ((_satelliteCode = '{satellite_code}' " \
+                    f"AND (TMK472 >= {start_time_adj} AND TMK472 <= {end_time_adj})) " \
+                    f"OR (_satelliteCode = '{satellite_code}' " \
+                    f"AND (TMK473 >= {start_time_adj} AND TMK473 <= {end_time_adj}))) " \
                     f"ORDER BY time DESC LIMIT 1"
-            logger.info(f"InfluxDB query: {query}")
+
+            # logger.info(f"InfluxDB query: {query}")
             result = client_input.query(query)
 
             if result:
@@ -191,14 +194,15 @@ def g2t_job():
 
                     # Check if either TMK472 or TMK473 has a conflict
                     conflict_detected = False
-                    if tmk472:
-                        logger.info(f"Found TMK472 data: {tmk472}")
-                        if abs(tmk472 - start_time_gateway / 1000) < 30 * 60:  # 30 minutes conflict
-                            conflict_detected = True
-                    if tmk473:
-                        logger.info(f"Found TMK473 data: {tmk473}")
-                        if abs(tmk473 - start_time_gateway / 1000) < 30 * 60:  # 30 minutes conflict
-                            conflict_detected = True
+                    if tmk472 or tmk473:
+                        # logger.info(f"Found TMK472 data: {tmk472}")
+                        # logger.info(f"Found TMK473 data: {tmk473}")
+                        # if abs(tmk472 - start_time_gateway / 1000) < 15 * 60:  # 15 minutes conflict
+                        conflict_detected = True
+                    # if tmk473:
+                    #
+                    #     # if abs(tmk473 - start_time_gateway / 1000) < 15 * 60:  # 15 minutes conflict
+                    #     conflict_detected = True
 
                     # If conflict is detected, handle the notification
                     if conflict_detected:
@@ -236,7 +240,7 @@ def start_service():
     scheduler.add_job(monitoring_check, 'interval', seconds=15, max_instances=10, id='test_job1')
     logger.info("Scheduled 'monitoring_check' job.")
 
-    scheduler.add_job(g2t_job, 'interval', seconds=15, max_instances=10, id='g2t_job')
+    scheduler.add_job(g2t_job, 'interval', seconds=15, max_instances=40, id='g2t_job')
     logger.info("Scheduled 'g2t_job' job.")
 
     # Start the scheduler

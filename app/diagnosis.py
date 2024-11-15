@@ -65,7 +65,7 @@ def diagnosis_task(data, root, values, report_values, _influxdb_output, _client_
         start_time_adjusted = start_time - (2 * 3600 * 1000 + 10 * 60 * 1000)  # Subtract 2 hours and 10 minutes
         end_time_adjusted = end_time + (15 * 60 * 1000)  # Add 15 minutes
     elif satellite_code in {"GS-2AP01", "GS-2AP02", "GS-2AP03", "GS-2BP01"}:
-        start_time_adjusted = start_time - (30 * 60 * 1000)  # Subtract 30 minutes
+        start_time_adjusted = start_time - (40 * 60 * 1000)  # Subtract 30 minutes
         end_time_adjusted = end_time + (15 * 60 * 1000)  # Add 15 minutes
     else:
         # Default case for other satellite codes (same as original logic)
