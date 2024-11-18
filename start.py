@@ -107,6 +107,7 @@ def monitoring_check():
 
 def g2t_job():
     start_time = datetime.datetime.now()  # Record start time
+    starttimelog = int(start_time.timestamp())
     logger.info("g2t_job started")  # Add this log line to see if the job is being triggered
 
     try:
@@ -228,9 +229,12 @@ def g2t_job():
         logger.error(f"Error in g2t_job: {e}")
 
     end_time = datetime.datetime.now()  # Record end time
-    # execution_time = end_time - start_time  # Calculate execution time
-    # logger.info(f"g2t_job execution took {execution_time:.4f} seconds")  # Log the execution time
-    logger.info(f"g2t_job execution completed")  # Completion log
+    endtimelog = int(end_time.timestamp())
+    print(starttimelog)
+    print(endtimelog)
+    execution_time = endtimelog - starttimelog  # Calculate execution time
+    logger.info(f"g2t_job execution took {execution_time:.4f} seconds")  # Log the execution time
+    # logger.info(f"g2t_job execution completed")  # Completion log
 
 
 def start_service():
@@ -240,7 +244,7 @@ def start_service():
     scheduler.add_job(monitoring_check, 'interval', seconds=15, max_instances=10, id='test_job1')
     logger.info("Scheduled 'monitoring_check' job.")
 
-    scheduler.add_job(g2t_job, 'interval', seconds=15, max_instances=40, id='g2t_job')
+    scheduler.add_job(g2t_job, 'interval', seconds=15, max_instances=20, id='g2t_job')
     logger.info("Scheduled 'g2t_job' job.")
 
     # Start the scheduler
