@@ -65,10 +65,9 @@ def diagnosis_task(data, root, values, report_values, _influxdb_output, _client_
         start_time_adjusted = start_time - (2 * 3600 * 1000 + 10 * 60 * 1000)  # Subtract 2 hours and 10 minutes
         end_time_adjusted = end_time + (15 * 60 * 1000)  # Add 15 minutes
     elif satellite_code in {"GS-2AP01", "GS-2AP02", "GS-2AP03", "GS-2BP01"}:
-        start_time_adjusted = start_time - (40 * 60 * 1000)  # Subtract 30 minutes
+        start_time_adjusted = start_time - (40 * 60 * 1000)  # Subtract 40 minutes
         end_time_adjusted = end_time + (15 * 60 * 1000)  # Add 15 minutes
     else:
-        # Default case for other satellite codes (same as original logic)
         start_time_adjusted = start_time - (3600 * 1000)  # Subtract 1 hour
         end_time_adjusted = end_time + (15 * 60 * 1000)  # Add 15 minutes
 
@@ -81,7 +80,6 @@ def diagnosis_task(data, root, values, report_values, _influxdb_output, _client_
         "GS-2BP01": "6",
         "GS-2BP02": "7",
         "AS02": "12",
-        "AS03": "13",
         "GS-NY01": "14"
     }
     spacecraft_id = satellite_to_spacecraft_id.get(satellite_code)
@@ -96,17 +94,12 @@ def diagnosis_task(data, root, values, report_values, _influxdb_output, _client_
     # Fetch latest telemetry data
     fields_primary = ["TMK2008", "TMK2036", "TMK2038"]
     fields_secondary = ["TMK2009", "TMK2037", "TMK2039"]
-    last_values_primary = _influxdb_input.get_last(_client_input,
-                                                   "tm_all_ASvast01",  # Only use this for AS02
-                                                   fields_primary)
-    last_values_secondary = _influxdb_input.get_last(_client_input,
-                                                     "tm_all_ASvast01",  # Only use this for AS02
-                                                     fields_secondary)
+    last_values_primary = _influxdb_input.get_last(_client_input, "tm_all_ASvast01", fields_primary)
+    last_values_secondary = _influxdb_input.get_last(_client_input, "tm_all_ASvast01", fields_secondary)
 
     # Check for conflict conditions
     conflict_message = ""
 
-    # Check if TMK2012 and TMK2013 are in the values
     if "TMK2012" in values and "TMK2013" in values:
         tmk2012 = values["TMK2012"]
         tmk2013 = values["TMK2013"]
@@ -118,15 +111,15 @@ def diagnosis_task(data, root, values, report_values, _influxdb_output, _client_
         # Check if any of the fields fall within this time window (TMK2036, TMK2037, TMK2038, TMK2039)
         if last_values_primary:
             for field in fields_primary:
-                field_value = last_values_primary[0].get(field, 0)
-                if start_time_window <= field_value <= end_time_window:
+                field_value = last_values_primary[0].get(field)
+                if field_value is not None and start_time_window <= field_value <= end_time_window:
                     conflict_message = "发现AS02轨控与成像任务冲突"
                     break
 
         if not conflict_message and last_values_secondary:
             for field in fields_secondary:
-                field_value = last_values_secondary[0].get(field, 0)
-                if start_time_window <= field_value <= end_time_window:
+                field_value = last_values_secondary[0].get(field)
+                if field_value is not None and start_time_window <= field_value <= end_time_window:
                     conflict_message = "发现AS02轨控与成像任务冲突"
                     break
 
