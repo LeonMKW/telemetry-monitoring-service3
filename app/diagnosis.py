@@ -21,8 +21,10 @@ def flask_app_context():
         return str(current_app.config)
 
 
-def diagnosis_task(data, root, values, report_values, _influxdb_output, _client_output,
-                   _influxdb_input, _client_input, _redis, app, gateway_url, gateway_auth):
+def diagnosis_task(post_token_url,
+                   post_token_user_name,
+                   post_token_password, data, root, values, report_values, _influxdb_output, _client_output,
+                   _influxdb_input, _client_input, _redis, app, gateway_url):
     if root == 'version':
         return
     eval_res = traversal(data[root], values)
@@ -87,8 +89,11 @@ def diagnosis_task(data, root, values, report_values, _influxdb_output, _client_
         logger.error(f"Unknown satelliteCode: {satellite_code}")
         return
 
-    response = get_gateway_task(gateway_url, gateway_auth, start_time_adjusted, end_time_adjusted, spacecraft_id)
-    response_data = response.json().get('data', [])
+    response = get_gateway_task(post_token_url,
+                                post_token_user_name,
+                                post_token_password, gateway_url, start_time_adjusted, end_time_adjusted, spacecraft_id)
+
+    response_data = response.json().get('data', {}).get('fca', [])
     conflict_detected = len(response_data) > 0  # Conflict detected if the list is not empty
 
     # Fetch latest telemetry data

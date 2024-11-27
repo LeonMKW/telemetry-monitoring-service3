@@ -21,6 +21,7 @@ import json
 import logging
 import requests
 from apscheduler.schedulers.blocking import BlockingScheduler
+from app.task.task import get_header_token
 
 PYTHON_ENV = os.environ.get('PYTHON_ENV')
 if PYTHON_ENV is None:
@@ -53,7 +54,12 @@ def monitoring_check():
                                             app.config['INFLUXDB_PORT'])
 
     gateway_url = app.config['APPLICATION_TASK']
-    gateway_auth = app.config['APPLICATION_AUTHORIZATION']
+    # gateway_auth = app.config['APPLICATION_AUTHORIZATION']
+
+    # 获取HTTP POST返还结果的AUTH TOKEN
+    post_token_url = app.config['POST_TOKEN_URL']
+    post_token_user_name = app.config['POST_TOKEN_USERNAME']
+    post_token_password = app.config['POST_TOKEN_PASSWORD']
 
     # load features dict from telemetry_features.yaml
     feature_path = app.config['FEATURE_PATH']
@@ -88,7 +94,10 @@ def monitoring_check():
         rule_version = values['rule_version']
         rule_data = config_data[rule_version]
         for tree in rule_data:
-            diagnosis_task(data=rule_data,
+            diagnosis_task(post_token_url,
+                           post_token_user_name,
+                           post_token_password,
+                           data=rule_data,
                            root=tree,
                            values=values,
                            report_values=report_data,
@@ -98,8 +107,7 @@ def monitoring_check():
                            _client_input=client_input,
                            _redis=c,
                            app=app,
-                           gateway_url=gateway_url,
-                           gateway_auth=gateway_auth)
+                           gateway_url=gateway_url)
 
     time_elapse = datetime.datetime.now() - start
     logger.info('do func take time: {}'.format(time_elapse))
@@ -126,10 +134,19 @@ def g2t_job():
             "taskType": ["COMMUNICATION"]
         }
 
-        # Send POST request to gateway
         gateway_url = app.config['APPLICATION_TASK']
-        gateway_auth = app.config['APPLICATION_AUTHORIZATION']
-        headers = {'Authorization': gateway_auth, 'Content-Type': 'application/json'}
+        # gateway_auth = app.config['APPLICATION_AUTHORIZATION']
+
+        # 获取HTTP POST返还结果的AUTH TOKEN
+        post_token_url = app.config['POST_TOKEN_URL']
+        post_token_user_name = app.config['POST_TOKEN_USERNAME']
+        post_token_password = app.config['POST_TOKEN_PASSWORD']
+
+        token = get_header_token(post_token_url, post_token_user_name, post_token_password)
+
+        headers = {
+            'x-web-token': token
+        }
 
         response = requests.post(gateway_url, data=json.dumps(payload), headers=headers)
 
@@ -230,8 +247,6 @@ def g2t_job():
 
     end_time = datetime.datetime.now()  # Record end time
     endtimelog = int(end_time.timestamp())
-    print(starttimelog)
-    print(endtimelog)
     execution_time = endtimelog - starttimelog  # Calculate execution time
     logger.info(f"g2t_job execution took {execution_time:.4f} seconds")  # Log the execution time
     # logger.info(f"g2t_job execution completed")  # Completion log

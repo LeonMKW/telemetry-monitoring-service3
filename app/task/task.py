@@ -22,8 +22,23 @@ from requests import post
 logger = logging.getLogger(__name__)
 
 
-def get_gateway_task(app_url, app_auth, start, end, satelliteCodes):
-    print(f"gatewayStart: {start}, End: {end}")
+def get_header_token(post_token_url, post_token_user_name, post_token_password):
+    payload = {
+        "username": post_token_user_name,
+        "password": post_token_password,
+        "loginType": 2
+    }
+    response = requests.post(post_token_url, json=payload)
+    response_data = response.json()
+
+    token = response_data.get('data', {}).get('token')
+    return token
+
+
+def get_gateway_task(post_token_url,
+                     post_token_user_name,
+                     post_token_password, app_url, start, end, satelliteCodes):
+    # print(f"gatewayStart: {start}, End: {end}")
 
     satIDs = satelliteCodes.split(",")
 
@@ -31,11 +46,14 @@ def get_gateway_task(app_url, app_auth, start, end, satelliteCodes):
     ts1 = int(start)  # Start time in milliseconds
     ts2 = int(end)  # End time in milliseconds
 
-    headers = {
-        'Authorization': app_auth,
-        'Content-Type': 'application/json'
-    }
+    token = get_header_token(post_token_url,
+                             post_token_user_name,
+                             post_token_password)
 
+    # Define the headers with the required token
+    headers = {
+        'x-web-token': token
+    }
     payload = {
         "startAt": ts1,
         "endAt": ts2,
@@ -45,7 +63,7 @@ def get_gateway_task(app_url, app_auth, start, end, satelliteCodes):
     }
 
     response = post(app_url, headers=headers, json=payload)
-
+    print(response.text)
     return response
 
 
@@ -235,22 +253,22 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
         if conflict_detected and response_data:
             conflict_message = "\n\n**发现与通信任务冲突:**\n"
             beam_number_map = {
-                "0": "波束 1", "1": "波束 2", "2": "波束 3", "3": "波束 4", "4": "波束 5",
-                "5": "波束 6", "6": "波束 7", "7": "波束 8", "8": "波束 9", "9": "波束 10",
-                "10": "波束 11", "11": "波束 12", "12": "波束 13", "13": "波束 14", "14": "波束 15",
-                "15": "波束 16"
+                1: "波束 1", 2: "波束 2", 3: "波束 3", 4: "波束 4", 5: "波束 5",
+                6: "波束 6", 7: "波束 7", 8: "波束 8", 9: "波束 9", 10: "波束 10",
+                11: "波束 11", 12: "波束 12", 13: "波束 13", 14: "波束 14", 15: "波束 15",
+                16: "波束 16"
             }
             flight_attitude_map = {
-                1: "平飞",
-                2: "凝视"
+                'flatten': "平飞",
+                'stare': "凝视"
             }
 
             for task in response_data:
                 start_at_beijing = dt.fromtimestamp(task['startAt'] / 1000)
                 end_at_beijing = dt.fromtimestamp(task['endAt'] / 1000)
                 antenna_name = task['antenna']['name']
-                beam_number = beam_number_map.get(task['communicationParam']['beamNumber'], "未知波束")
-                flight_attitude = flight_attitude_map.get(task['communicationParam']['flightAttitude'], "未知飞行模式")
+                beam_number = beam_number_map.get(task['stareBeamIndex'], "未知波束")
+                flight_attitude = flight_attitude_map.get(task['flightAttitude'], "未知飞行模式")
 
                 conflict_message += (
                         f"开始时间: {start_at_beijing}" + "\n\n" +
