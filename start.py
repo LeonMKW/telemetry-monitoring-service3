@@ -128,9 +128,12 @@ def g2t_job():
         # Define payload
         payload = {
             "startAt": start_at * 1000,  # Convert to milliseconds
+            # "startAt": 1732844399000,  # Convert to milliseconds
+
             "endAt": end_at * 1000,  # Convert to milliseconds
+            # "endAt": 1732930799000,  # Convert to milliseconds
             "spacecraftIds": ["2", "3", "4", "5", "6", "7"],
-            "antennaIds": [],
+            "antennaIDs": [],
             "taskType": ["COMMUNICATION"]
         }
 
@@ -147,9 +150,8 @@ def g2t_job():
         headers = {
             'x-web-token': token
         }
-
-        response = requests.post(gateway_url, data=json.dumps(payload), headers=headers)
-
+        response = requests.post(gateway_url, data=payload, headers=headers)
+        # print(response.text)
         if response.status_code not in [200, 201]:
             logger.error(f"Failed to fetch gateway tasks: {response.text}")
             return
@@ -172,8 +174,8 @@ def g2t_job():
         }
 
         # Process each gateway task
-        for task in gateway_tasks.get('data', []):
-            spacecraft_id = task['spacecraft']['id']  # spacecraftId based on your response structure
+        for task in gateway_tasks.get('data', {}).get('fca', []):
+            spacecraft_id = task['satellite']['id']  # spacecraftId based on your response structure
             start_time_gateway = task['startAt']
             end_time_gateway = task['endAt']
             start_time_adj = int((start_time_gateway / 1000) - 1800)  # Adjust start time by -30 minutes
