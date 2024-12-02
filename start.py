@@ -179,8 +179,15 @@ def g2t_job():
             spacecraft_id = task['satellite']['id']  # spacecraftId based on your response structure
             start_time_gateway = task['startAt']
             end_time_gateway = task['endAt']
-            start_time_adj = int((start_time_gateway / 1000) - 2400)  # Adjust start time by -40 minutes
-            end_time_adj = int((end_time_gateway / 1000) + 900)  # Adjust end time by +15 minutes
+            # Adjust start_time_adj (consistent for all spacecraft IDs)
+            start_time_adj = int((start_time_gateway / 1000) - 1800)  # Adjust by -30 minutes
+
+            # Adjust end_time_adj dynamically based on spacecraft ID
+            if spacecraft_id == 2:  # Check if spacecraft ID is 2
+                end_time_adj = int((end_time_gateway / 1000) + (2 * 3600 + 10 * 60))  # Adjust by +2 hours 10 minutes
+            else:
+                end_time_adj = int((end_time_gateway / 1000) + 2400)  # Default adjust by +40 minutes
+
             # print(task['startAt'])
             # print(start_time_adj)
             # print(end_time_adj)
@@ -190,6 +197,10 @@ def g2t_job():
             else:
                 logger.warning(f"Unsupported spacecraft_id {spacecraft_id}, skipping task.")
                 continue  # Skip unsupported spacecraft
+
+            # Log adjustments for debugging
+            # logger.info(f"Adjusted start_time_adj for spacecraft {spacecraft_id}: {start_time_adj}")
+            # logger.info(f"Adjusted end_time_adj for spacecraft {spacecraft_id}: {end_time_adj}")
 
             # Fetch the correct InfluxDB measurements based on spacecraftId
             logger.info(
