@@ -175,12 +175,15 @@ def g2t_job():
 
         # Process each gateway task
         for task in gateway_tasks.get('data', {}).get('fca', []):
+            # print(gateway_tasks)
             spacecraft_id = task['satellite']['id']  # spacecraftId based on your response structure
             start_time_gateway = task['startAt']
             end_time_gateway = task['endAt']
-            start_time_adj = int((start_time_gateway / 1000) - 1800)  # Adjust start time by -30 minutes
+            start_time_adj = int((start_time_gateway / 1000) - 2400)  # Adjust start time by -40 minutes
             end_time_adj = int((end_time_gateway / 1000) + 900)  # Adjust end time by +15 minutes
-
+            # print(task['startAt'])
+            # print(start_time_adj)
+            # print(end_time_adj)
             # Get measurement and satellite code based on spacecraft_id
             if spacecraft_id in spacecraft_mapping:
                 measurement, satellite_code = spacecraft_mapping[spacecraft_id]
@@ -203,7 +206,7 @@ def g2t_job():
                     f"OR (_satelliteCode = '{satellite_code}' " \
                     f"AND (TMK473 >= {start_time_adj} AND TMK473 <= {end_time_adj}))) " \
                     f"ORDER BY time DESC LIMIT 1"
-
+            # print(query)
             # logger.info(f"InfluxDB query: {query}")
             result = client_input.query(query)
 
