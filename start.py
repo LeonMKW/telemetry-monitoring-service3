@@ -128,9 +128,12 @@ def g2t_job():
         # Define payload
         payload = {
             "startAt": start_at * 1000,  # Convert to milliseconds
+            # "startAt": 1732844399000,  # Convert to milliseconds
+
             "endAt": end_at * 1000,  # Convert to milliseconds
+            # "endAt": 1732930799000,  # Convert to milliseconds
             "spacecraftIds": ["2", "3", "4", "5", "6", "7"],
-            "antennaIds": [],
+            "antennaIDs": [],
             "taskType": ["COMMUNICATION"]
         }
 
@@ -147,9 +150,8 @@ def g2t_job():
         headers = {
             'x-web-token': token
         }
-
-        response = requests.post(gateway_url, data=json.dumps(payload), headers=headers)
-
+        response = requests.post(gateway_url, data=payload, headers=headers)
+        # print(response.text)
         if response.status_code not in [200, 201]:
             logger.error(f"Failed to fetch gateway tasks: {response.text}")
             return
@@ -172,19 +174,33 @@ def g2t_job():
         }
 
         # Process each gateway task
-        for task in gateway_tasks.get('data', []):
-            spacecraft_id = task['spacecraft']['id']  # spacecraftId based on your response structure
+        for task in gateway_tasks.get('data', {}).get('fca', []):
+            # print(gateway_tasks)
+            spacecraft_id = task['satellite']['id']  # spacecraftId based on your response structure
             start_time_gateway = task['startAt']
             end_time_gateway = task['endAt']
-            start_time_adj = int((start_time_gateway / 1000) - 1800)  # Adjust start time by -30 minutes
-            end_time_adj = int((end_time_gateway / 1000) + 900)  # Adjust end time by +15 minutes
+            # Adjust start_time_adj (consistent for all spacecraft IDs)
+            start_time_adj = int((start_time_gateway / 1000) - 1800)  # Adjust by -30 minutes
 
+            # Adjust end_time_adj dynamically based on spacecraft ID
+            if spacecraft_id == '2':  # Check if spacecraft ID is 2
+                end_time_adj = int((end_time_gateway / 1000) + (2 * 3600 + 10 * 60))  # Adjust by +2 hours 10 minutes
+            else:
+                end_time_adj = int((end_time_gateway / 1000) + 2400)  # Default adjust by +40 minutes
+
+            # print(task['startAt'])
+            # print(start_time_adj)
+            # print(end_time_adj)
             # Get measurement and satellite code based on spacecraft_id
             if spacecraft_id in spacecraft_mapping:
                 measurement, satellite_code = spacecraft_mapping[spacecraft_id]
             else:
                 logger.warning(f"Unsupported spacecraft_id {spacecraft_id}, skipping task.")
                 continue  # Skip unsupported spacecraft
+
+            # Log adjustments for debugging
+            # logger.info(f"Adjusted start_time_adj for spacecraft {spacecraft_id}: {start_time_adj}")
+            # logger.info(f"Adjusted end_time_adj for spacecraft {spacecraft_id}: {end_time_adj}")
 
             # Fetch the correct InfluxDB measurements based on spacecraftId
             logger.info(
@@ -201,7 +217,7 @@ def g2t_job():
                     f"OR (_satelliteCode = '{satellite_code}' " \
                     f"AND (TMK473 >= {start_time_adj} AND TMK473 <= {end_time_adj}))) " \
                     f"ORDER BY time DESC LIMIT 1"
-
+            # print(query)
             # logger.info(f"InfluxDB query: {query}")
             result = client_input.query(query)
 
