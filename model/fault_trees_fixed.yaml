@@ -220,3 +220,31 @@ FaultTree_TMK2012:
     False: 'None'
 ...
 
+---
+version: LZ04
+
+FaultTree_TMKR026:
+  TMKR026M == 1:
+    True:
+      TMKR026 != 0:
+        True: '出现轨控序列1-TMKR2026-推力方向+X(轨道抬升)'
+        False: '轨控序列1已消失-TMKR2026'
+    False: 'None'
+
+FaultTree_TMKR027:
+  TMKR027M == 1:
+    True:
+      TMKR027 != 0:
+        True: '出现轨控序列2-TMKR027-推力方向+X(轨道抬升)'
+        False: '轨控序列2已消失-TMKR027'
+    False: 'None'
+
+FaultTree_TMKR028:
+  TMKR028M == 1:
+    True:
+      TMKR028 != 0:
+        True: '出现轨控序列3-TMKR028-推力方向+X(轨道抬升)'
+        False: '轨控序列3已消失-TMKR028'
+    False: 'None'
+...
+
