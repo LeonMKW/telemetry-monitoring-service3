@@ -227,8 +227,8 @@ FaultTree_TMKR026:
   TMKR026M == 1:
     True:
       TMKR026 != 0:
-        True: '出现轨控序列1-TMKR2026-推力方向+X(轨道抬升)'
-        False: '轨控序列1已消失-TMKR2026'
+        True: '出现轨控序列1-TMKR026-推力方向+X(轨道抬升)'
+        False: '轨控序列1已消失-TMKR026'
     False: 'None'
 
 FaultTree_TMKR027:
