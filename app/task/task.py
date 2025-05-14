@@ -243,6 +243,7 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             }
         }
     else:
+        start_field_key = report_value.get('start', start_field_key)
         start_time = dt.fromtimestamp(values[start_field_key], tz=timezone.utc)
         current_time = dt.now(timezone.utc)
         gap_seconds = round((start_time - current_time).total_seconds())
