@@ -71,6 +71,11 @@ def diagnosis_task(post_token_url,
         end_time_adjusted = end_time
         conflict_detected = False
         response_data = []
+
+        # Inject synthetic 'end' values for output_alerts_to_Dingtalk
+        report_value['end'] = 'synthetic_end'
+        values['synthetic_end'] = base_time + 3900  # end time in seconds
+
     else:
         if report_value['field'] == 'TMK472':
             end_field_key = 'TMK473'
