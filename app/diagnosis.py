@@ -39,7 +39,9 @@ def diagnosis_task(post_token_url,
 
     report_value = report_values[eval_res].replace("'", '"')
     report_value = json.loads(report_value)
-
+    # print("report_values1111",report_values)
+    # print("report_value",report_value)
+    # print("values",values)
     satellite_code = values['satelliteCode']
 
     satellite_to_spacecraft_id = {
@@ -65,12 +67,11 @@ def diagnosis_task(post_token_url,
         if base_time is None:
             logger.error(f"Missing telemetry value for field: {report_value['field']} in satellite {satellite_code}")
             return
-        start_time = int(base_time * 1000) + 1200 * 1000
-        end_time = int(base_time * 1000) + 3900 * 1000
-        start_time_adjusted = start_time
-        end_time_adjusted = end_time
         conflict_detected = False
         response_data = []
+
+        report_value['start'] = 'synthetic_start'
+        values['synthetic_start'] = base_time + 1200  # in seconds
 
         # Inject synthetic 'end' values for output_alerts_to_Dingtalk
         report_value['end'] = 'synthetic_end'
