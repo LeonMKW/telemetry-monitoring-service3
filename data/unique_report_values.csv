@@ -27,3 +27,10 @@ monitoring_id,measurement,measurement_name,field,field_name,message
 当前轨控序列正常结束-TMK2012,PPU,姿轨控系统app_0684,TMK2012,当前轨控序列,无
 当前轨控序列异常结束-TMK2012,PPU,姿轨控系统app_0684,TMK2012,当前轨控序列,无
 当前轨控序列已消失-TMK2012,PPU,姿轨控系统app_0684,TMK2012,当前轨控序列,无
+
+出现轨控序列1-TMKR026-推力方向+X(轨道抬升),all_tm,姿轨控系统app_0500（动态遥测）,TMKR026,当前轨控序列,无
+出现轨控序列2-TMKR027-推力方向+X(轨道抬升),all_tm,姿轨控系统app_0500（动态遥测）,TMKR027,当前轨控序列,无
+出现轨控序列3-TMKR028-推力方向+X(轨道抬升),all_tm,姿轨控系统app_0500（动态遥测）,TMKR028,当前轨控序列,无
+轨控序列1已消失-TMKR026,all_tm,姿轨控系统app_0500（动态遥测）,TMKR026,当前轨控序列,无
+轨控序列2已消失-TMKR027,all_tm,姿轨控系统app_0500（动态遥测）,TMKR027,当前轨控序列,无
+轨控序列3已消失-TMKR028,all_tm,姿轨控系统app_0500（动态遥测）,TMKR028,当前轨控序列,无

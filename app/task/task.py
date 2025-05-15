@@ -127,44 +127,49 @@ def traversal(nodes, values):
 
 
 def write_alerts_to_influxdb(_influxdb, _client, report_value, values):
-    tag_keys = dict()
-    tag_keys['monitoringID'] = report_value['monitoring_id']
-    tag_keys['fieldName'] = report_value['field']
-    tag_keys['subsystemTag'] = report_value['measurement_name']
-    field_keys = dict()
-    field_keys['subsystem'] = report_value['measurement_name']
-    field_keys['monitorName'] = report_value['field']
-    field_keys['note'] = report_value['message']
-    field_keys['value'] = values[report_value['field']]
-    field_keys['satelliteCode'] = values['satelliteCode']
+    tag_keys = {
+        'monitoringID': report_value['monitoring_id'],
+        'fieldName': report_value['field'],
+        'subsystemTag': report_value['measurement_name']
+    }
 
-    # Determine the value of 'end' based on the value of report_value['field']
+    field_keys = {
+        'subsystem': report_value['measurement_name'],
+        'monitorName': report_value['field'],
+        'note': report_value['message'],
+        'value': values[report_value['field']],
+        'satelliteCode': values['satelliteCode']
+    }
+
+    # Add conditional logic for end field
     if report_value['field'] == 'TMK472':
-        field_keys['end'] = 'TMK473'
+        end_key = 'TMK473'
     elif report_value['field'] == 'TMK2311':
-        field_keys['end'] = 'TMK2314'
+        end_key = 'TMK2314'
     elif report_value['field'] == 'TMK2012':
-        field_keys['end'] = 'TMK2013'
+        end_key = 'TMK2013'
+    else:
+        end_key = None  # For new fields like TMKR026
 
-    # Set report_value['end'] based on the value of field_keys['end']
-    report_value['end'] = field_keys['end']
+    if end_key and end_key in values:
+        report_value['end'] = end_key
+        field_keys['end'] = end_key
+        field_keys['end_value'] = values[end_key]
 
-    field_keys['end_value'] = values[report_value['end']]
+    json_body = [{
+        "measurement": "monitors",
+        "time": dt.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
+        "tags": tag_keys,
+        "fields": field_keys
+    }]
 
-    json_body = [
-        {
-            "measurement": "monitors",
-            "time": dt.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
-            "tags": tag_keys,
-            "fields": field_keys
-        }
-    ]
     try:
         resp = _influxdb.write(_client, json_body)
-        logger.info("start writing events to influx: '{}'".format(report_value['monitoring_id']))
+        logger.info(f"start writing events to influx: '{report_value['monitoring_id']}'")
     except BaseException as e:
-        logger.error("failed to write to influx: '{}', '{}'".format(report_value['monitoring_id'], e))
+        logger.error(f"failed to write to influx: '{report_value['monitoring_id']}', '{e}'")
         resp = e
+
     return resp
 
 
@@ -192,15 +197,34 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
     field_keys = dict()
     field_keys['satelliteCode'] = values['satelliteCode']
     start_field_key = report_value['field']
-    end_field_key = report_value['end']
+    end_field_key = report_value.get('end')  # Use .get to avoid KeyError
 
     parts = report_value['monitoring_id'].split('-', 1)
     direction = parts[1] if len(parts) > 1 else ''
     if direction:
         direction = direction.replace("推力方向", "推力方向 : ")
 
-    if report_value['monitoring_id'] in ['当前轨控序列正常结束-TMK472', '当前轨控序列正常结束-TMK2012',
-                                         '当前轨控序列已消失-TMK2311', '当前轨控序列已消失-TMK2012']:
+    if 'LZ04' in values.get('satelliteCode', '') and '已消失' in report_value['monitoring_id']:
+        data = {
+            "msgtype": "markdown",
+            "markdown": {
+                "title": "实时监测",
+                "text": "### " + values['satelliteCode'] + "轨控序列已消失" + "\n\n" +
+                        "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
+            }
+        }
+    elif report_value['monitoring_id'] in ['当前轨控序列正常结束-TMK472', '当前轨控序列正常结束-TMK2012',
+                                           '当前轨控序列已消失-TMK2311', '当前轨控序列已消失-TMK2012']:
+        data = {
+            "msgtype": "markdown",
+            "markdown": {
+                "title": "实时监测",
+                "text": "### " + values['satelliteCode'] + "当前轨控序列正常结束" + "\n\n" +
+                        "事件发现时间: " + dt.now().strftime("%Y-%m-%d %H:%M:%S") + "\n\n" + "请关注"
+            }
+        }
+    elif report_value['monitoring_id'] in ['当前轨控序列异常结束-TMK472', '当前轨控序列异常结束-TMK2012']:
+
         data = {
             "msgtype": "markdown",
             "markdown": {
@@ -219,6 +243,7 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
             }
         }
     else:
+        start_field_key = report_value.get('start', start_field_key)
         start_time = dt.fromtimestamp(values[start_field_key], tz=timezone.utc)
         current_time = dt.now(timezone.utc)
         gap_seconds = round((start_time - current_time).total_seconds())
@@ -230,8 +255,14 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
         gap = f"{days} 天 {hours} 时 {minutes} 分 {seconds} 秒"
 
         start_time_beijing = dt.fromtimestamp(values[start_field_key])
-        end_time_beijing = dt.fromtimestamp(values[end_field_key])
-        time_gap_seconds = round((end_time_beijing - start_time_beijing).total_seconds())
+
+        if end_field_key and end_field_key in values:
+            end_time_beijing = dt.fromtimestamp(values[end_field_key])
+            time_gap_seconds = round((end_time_beijing - start_time_beijing).total_seconds())
+            end_time_text = str(end_time_beijing)
+        else:
+            time_gap_seconds = "未知"
+            end_time_text = "未知"
 
         data = {
             "msgtype": "markdown",
@@ -240,7 +271,7 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
                 "text": "### " + field_keys['satelliteCode'] + " 出现新的轨控序列" + "\n\n" +
                         "点火区间（北京时间）: " + "\n\n" +
                         str(start_time_beijing) + " 至 " +
-                        str(end_time_beijing) + "\n\n" +
+                        end_time_text + "\n\n" +
                         str(direction) + "\n\n" +
                         "控制时长(s) : " + str(time_gap_seconds) + "\n\n" +
                         "距离点火倒计时: " + str(gap) + "\n\n" +
@@ -277,10 +308,8 @@ def output_alerts_to_Dingtalk(report_value, values, dingtalk_host, dingtalk_secr
                         f"飞行模式: {flight_attitude}"
                 )
 
-            # Append the conflict message to the main message
             data["markdown"]["text"] += conflict_message
 
-        # Append the extra sensing conflict message if provided
         if extra_message:
             data["markdown"]["text"] += f"\n\n**{extra_message}**"
 

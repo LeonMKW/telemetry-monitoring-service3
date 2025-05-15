@@ -124,3 +124,20 @@ spacecraft:
     apid-None:
       - TMK2012M
 ...
+
+---
+satelliteCode:
+  - LZ04
+rule_version: LZ04
+spacecraft:
+  tm_all_LZ04:
+    apid-0x0500:
+      - TMKR026
+      - TMKR027
+      - TMKR028
+  monitor_features:
+    apid-None:
+      - TMKR026M
+      - TMKR027M
+      - TMKR028M
+...
